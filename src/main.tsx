@@ -1,10 +1,19 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
-import App from './App.tsx'
+import App from './App'
+import GameEngineProvider from './providers/GameEngineProvider/GameEngineProvider'
+import { insertCoin } from 'playroomkit'
+import { NUM_OF_PLAYERS_REQUIRED } from './constants/constants'
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+insertCoin({
+  maxPlayersPerRoom: NUM_OF_PLAYERS_REQUIRED,
+}).then(() => {
+  createRoot(document.getElementById('root')!).render(
+    <StrictMode>
+      <GameEngineProvider>
+        <App />
+      </GameEngineProvider>
+    </StrictMode>,
+  )
+})

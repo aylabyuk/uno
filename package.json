@@ -12,9 +12,11 @@
   "dependencies": {
     "@react-three/drei": "^9.115.0",
     "@react-three/fiber": "^8.17.10",
+    "playroomkit": "^0.0.83",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "three": "^0.170.0"
+    "three": "^0.170.0",
+    "uno-engine": "^2.0.3"
   },
   "devDependencies": {
     "@eslint/js": "^9.13.0",
