@@ -14,14 +14,14 @@ const GameEngineProvider: React.FC<GameProviderProps> = ({ children }) => {
     .map(player => player.id)
 
   // start the game when there is enough number of players
-  const game =
-    playerIds.length === NUM_OF_PLAYERS_REQUIRED ? new Game(playerIds) : null
+  // const game =
+  //   playerIds.length === NUM_OF_PLAYERS_REQUIRED ? new Game(playerIds) : null
+
+  const game = new Game([...playerIds, 'test1', 'test2', 'test3'])
 
   const gameState: GameEngineContextType = {
     game,
   }
-
-  console.log(game, players)
 
   return (
     <GameEngineContext.Provider value={gameState}>
