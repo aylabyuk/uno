@@ -11,7 +11,7 @@ const Deck: React.FC = () => {
     <Card
       key={index}
       cardData={card}
-      position={new Vector3(0, index * 0.005, 0)}
+      position={new Vector3(-1.5, index * 0.005, 0)}
       rotation={new Euler(-Math.PI / 2, Math.PI, 0)}
     />
   ))

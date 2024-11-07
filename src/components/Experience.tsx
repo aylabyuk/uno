@@ -1,5 +1,6 @@
 import { Environment, OrbitControls } from '@react-three/drei'
 import Deck from './Deck/Deck'
+import PlayerHand from './PlayerHand/PlayerHand'
 
 export const Experience = () => {
   return (
@@ -9,7 +10,8 @@ export const Experience = () => {
         minPolarAngle={0}
         maxPolarAngle={Math.PI / 2}
       />
-      <Deck />
+      {/* <Deck /> */}
+      <PlayerHand />
       <Environment preset="forest" blur={2} />
     </>
   )
