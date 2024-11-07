@@ -1,13 +1,20 @@
 import React from 'react'
+import { Euler, Vector3 } from 'three'
+
 import useGameEngine from '../../providers/GameEngineProvider/useGameEngine'
-import getCardFilename from '../../utils/getCardFilename'
+import Card from '../Card/Card'
 
 const Deck: React.FC = () => {
   const { game } = useGameEngine()
 
-  const cardStrings = game?.deck.cards.map(getCardFilename) || []
-
-  return cardStrings.map(card => <li>{card}</li>)
+  return game?.deck.cards.map((card, index) => (
+    <Card
+      key={index}
+      cardData={card}
+      position={new Vector3(0, index * 0.005, 0)}
+      rotation={new Euler(-Math.PI / 2, Math.PI, 0)}
+    />
+  ))
 }
 
 export default Deck
