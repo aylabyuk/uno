@@ -1,22 +1,25 @@
-import { me, usePlayersList } from 'playroomkit'
+import { usePlayersList } from 'playroomkit'
 import GameEngineContext, { GameEngineContextType } from './GameEngineContext'
 import { Game } from 'uno-engine'
-import { NUM_OF_PLAYERS_REQUIRED } from '../../constants/constants'
+import { button, useControls } from 'leva'
+import { useState } from 'react'
 
 interface GameProviderProps {
   children: React.ReactElement
 }
 
 const GameEngineProvider: React.FC<GameProviderProps> = ({ children }) => {
+  const [game, setGame] = useState<Game | null>(null)
+
   const players = usePlayersList(true)
 
   const playerIds = players
     .sort((a, b) => a.id.localeCompare(b.id)) // sort players so it is consistent order
     .map(player => player.id)
 
-  // start the game when there is enough number of players
-  const game =
-    playerIds.length === NUM_OF_PLAYERS_REQUIRED ? new Game(playerIds) : null
+  useControls({
+    ['New Game']: button(() => setGame(new Game(playerIds))),
+  })
 
   const gameState: GameEngineContextType = {
     game,

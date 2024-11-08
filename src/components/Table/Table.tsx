@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 import { useGLTF } from '@react-three/drei'
 import { GLTF } from 'three-stdlib'
+import { memo } from 'react'
 
 type GLTFResult = GLTF & {
   nodes: {
@@ -17,6 +18,7 @@ type GLTFResult = GLTF & {
 
 const Table = (props: JSX.IntrinsicElements['group']) => {
   const { nodes, materials } = useGLTF('/models/stage.glb') as GLTFResult
+
   return (
     <group {...props} dispose={null}>
       <group scale={[357.143, 833.333, 224.972]}>
@@ -30,4 +32,4 @@ const Table = (props: JSX.IntrinsicElements['group']) => {
 
 useGLTF.preload('/models/stage.glb')
 
-export default Table
+export default memo(Table)

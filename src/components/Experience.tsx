@@ -23,7 +23,6 @@ export const Experience = () => {
         maxPolarAngle={Math.PI / 2}
       />
       <Table />
-
       <Deck />
 
       <PlayerHand />

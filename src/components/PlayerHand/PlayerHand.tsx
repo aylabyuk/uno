@@ -15,6 +15,7 @@ const PlayerHand: React.FC = () => {
         const offset = 1.5 // Adjust for spacing/overlap between cards
         const totalWidth = (myPlayer.hand.length - 1) * offset // Total width of the hand
         const x = index * offset - totalWidth / 2 // Center the hand around x = 0
+
         return (
           <Card
             key={index}
