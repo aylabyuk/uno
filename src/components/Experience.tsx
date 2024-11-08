@@ -1,7 +1,7 @@
 import { Environment, OrbitControls } from '@react-three/drei'
 import Table from './Table/Table'
 import PlayerHand from './PlayerHand/PlayerHand'
-import OponentHand from './OponentHand/OponentHand'
+import OponentHand, { PlayerPosition } from './OponentHand/OponentHand'
 
 export const Experience = () => {
   return (
@@ -14,7 +14,11 @@ export const Experience = () => {
       />
       <Table />
       <PlayerHand />
-      <OponentHand />
+
+      <OponentHand playerPos={PlayerPosition.Left} />
+      <OponentHand playerPos={PlayerPosition.Middle} />
+      <OponentHand playerPos={PlayerPosition.Right} />
+
       <Environment preset="forest" blur={2} />
     </>
   )
