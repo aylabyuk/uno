@@ -5,10 +5,14 @@ import App from './App'
 import GameEngineProvider from './providers/GameEngineProvider/GameEngineProvider'
 import { insertCoin } from 'playroomkit'
 import { NUM_OF_PLAYERS_REQUIRED } from './constants/constants'
+import GameBot from './bots/gameBot'
 
 insertCoin({
   maxPlayersPerRoom: NUM_OF_PLAYERS_REQUIRED,
   enableBots: true,
+  botOptions: {
+    botClass: GameBot,
+  },
 }).then(() => {
   createRoot(document.getElementById('root')!).render(
     <StrictMode>

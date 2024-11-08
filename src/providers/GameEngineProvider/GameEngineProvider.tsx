@@ -14,14 +14,16 @@ const GameEngineProvider: React.FC<GameProviderProps> = ({ children }) => {
 
   const players = usePlayersList(true)
 
-  const playerIds = players
-    .sort((a, b) => a.id.localeCompare(b.id)) // sort players so it is consistent order
-    .map(player => player.id)
+  const playerNames = players
+    .sort((a, b) => a.getProfile().name.localeCompare(b.getProfile().name)) // sort players so it is consistent order
+    .map(player => player.getProfile().name)
+
+  console.log(playerNames)
 
   useControls({
     ['New Game']: button(() => {
       setPile([])
-      setGame(new Game(playerIds))
+      setGame(new Game(playerNames))
     }),
   })
 

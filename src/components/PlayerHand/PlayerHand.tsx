@@ -9,9 +9,7 @@ const PlayerHand: React.FC = () => {
   const { game } = useGameEngine()
   const player = me()
 
-  const myPlayer = game?.getPlayer(player.id)
-
-  if (!game) return
+  const myPlayer = game?.getPlayer(player.getProfile().name)
 
   return (
     <group>
@@ -20,8 +18,11 @@ const PlayerHand: React.FC = () => {
         const totalWidth = (myPlayer.hand.length - 1) * offset // Total width of the hand
         const x = index * offset - totalWidth / 2 // Center the hand around x = 0
 
-        const yPosition = card.matches(game.discardedCard) ? 2.2 : 2 // Adjust y only for matching card
-        const zPosition = card.matches(game.discardedCard)
+        const isCardMatches = card.matches(game.discardedCard)
+
+        // Define position if matches
+        const yPosition = isCardMatches ? 2.2 : 2 // Adjust y only for matching card
+        const zPosition = isCardMatches
           ? (index - 32) / 100 + 14
           : index / 100 + 14
         const position = new Vector3(x, yPosition, zPosition)
@@ -32,6 +33,7 @@ const PlayerHand: React.FC = () => {
             cardData={card}
             position={position} // Centered along the X-axis
             rotation={[-45, 0, 0]} // Face directly toward the camera
+            onClick={() => game.play(card)}
           />
         )
       })}

@@ -15,7 +15,9 @@ export const Experience = () => {
   const myPlayer = me()
 
   const myOpponents =
-    game?.players.filter(player => player.name !== myPlayer.id) || []
+    game?.players.filter(
+      player => player.name !== myPlayer.getProfile().name,
+    ) || []
 
   return (
     <>
