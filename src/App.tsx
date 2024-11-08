@@ -1,14 +1,11 @@
 import { Canvas } from '@react-three/fiber'
-import { useEffect } from 'react'
 import { Experience } from './components/Experience'
 import { AccumulativeShadows, RandomizedLight } from '@react-three/drei'
 
 const App = () => {
-  useEffect(() => {})
-
   return (
     <>
-      <Canvas shadows camera={{ position: [0, 56, 0], fov: 30 }}>
+      <Canvas shadows camera={{ position: [0, 43, 35], fov: 30 }}>
         <AccumulativeShadows
           temporal
           frames={100}
