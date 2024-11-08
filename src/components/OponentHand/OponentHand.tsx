@@ -23,7 +23,7 @@ const OponentHand: React.FC<OpponentHandProps> = ({ playerPos }) => {
   let groupRotation = new Euler(0, 0, 0)
 
   if (playerPos === PlayerPosition.Left) {
-    groupRotation = new Euler(0, Math.PI / 2, 0)
+    groupRotation = new Euler(0, -Math.PI / 2, 0)
   }
 
   if (playerPos === PlayerPosition.Middle) {
@@ -31,7 +31,7 @@ const OponentHand: React.FC<OpponentHandProps> = ({ playerPos }) => {
   }
 
   if (playerPos === PlayerPosition.Right) {
-    groupRotation = new Euler(0, -Math.PI / 2, 0)
+    groupRotation = new Euler(0, Math.PI / 2, 0)
   }
 
   return (
@@ -42,13 +42,11 @@ const OponentHand: React.FC<OpponentHandProps> = ({ playerPos }) => {
         let x = 0
         let y = 0
 
-        let rotation = new Euler(0, 0, 0)
         let position = new Vector3(0, 0, 0)
 
         x = index * offset - totalWidth / 2 // Center the hand around x = 0
         y = -0.22 // surface of table
         position = new Vector3(x, index / 100 - y, index / 222 - 10) // Centered along the X-axis
-        rotation = new Euler(1.57, 0, 0) // Face down
 
         return (
           <Card
@@ -56,7 +54,7 @@ const OponentHand: React.FC<OpponentHandProps> = ({ playerPos }) => {
             cardData={card}
             scale={2}
             position={position}
-            rotation={rotation}
+            rotation={new Euler(Math.PI / -3, Math.PI, 0)}
           />
         )
       })}
