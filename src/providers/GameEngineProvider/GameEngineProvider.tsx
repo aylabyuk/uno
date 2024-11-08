@@ -25,6 +25,8 @@ const GameEngineProvider: React.FC<GameProviderProps> = ({ children }) => {
     game,
   }
 
+  window.game = game
+
   return (
     <GameEngineContext.Provider value={gameState}>
       {children}

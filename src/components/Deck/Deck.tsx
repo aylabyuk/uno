@@ -14,7 +14,7 @@ const Deck: React.FC = () => {
     >
       {game?.deck.cards.map((card, index) => (
         <Card
-          key={index}
+          key={card.id}
           cardData={card}
           position={[0, index * 0.008, 0]}
           rotation={new Euler(-Math.PI / 2, Math.PI, 0)}
