@@ -4,6 +4,7 @@ import PlayerHand from './PlayerHand/PlayerHand'
 import OponentHand, { PlayerPosition } from './OponentHand/OponentHand'
 import useGameEngine from '../providers/GameEngineProvider/useGameEngine'
 import { me } from 'playroomkit'
+import Deck from './Deck/Deck'
 
 export const Experience = () => {
   const { game } = useGameEngine()
@@ -22,6 +23,8 @@ export const Experience = () => {
         maxPolarAngle={Math.PI / 2}
       />
       <Table />
+
+      <Deck />
 
       <PlayerHand />
       <OponentHand playerPos={PlayerPosition.Left} player={myOpponents[0]} />

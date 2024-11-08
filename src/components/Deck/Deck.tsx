@@ -7,14 +7,21 @@ import Card from '../Card/Card'
 const Deck: React.FC = () => {
   const { game } = useGameEngine()
 
-  return game?.deck.cards.map((card, index) => (
-    <Card
-      key={index}
-      cardData={card}
-      position={new Vector3(-1.5, index * 0.005, 0)}
-      rotation={new Euler(-Math.PI / 2, Math.PI, 0)}
-    />
-  ))
+  return (
+    <group
+      position={new Vector3(-5, 0.22, -6)}
+      rotation={new Euler(0, Math.PI / 2.8, 0)}
+    >
+      {game?.deck.cards.map((card, index) => (
+        <Card
+          key={index}
+          cardData={card}
+          position={[0, index * 0.008, 0]}
+          rotation={new Euler(-Math.PI / 2, Math.PI, 0)}
+        />
+      ))}
+    </group>
+  )
 }
 
 export default Deck

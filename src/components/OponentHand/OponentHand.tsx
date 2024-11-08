@@ -47,7 +47,6 @@ const OponentHand: React.FC<OpponentHandProps> = ({ playerPos, player }) => {
           <Card
             key={index}
             cardData={card}
-            scale={2}
             position={position}
             rotation={new Euler(Math.PI / -3, Math.PI, 0)}
           />

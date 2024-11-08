@@ -30,7 +30,7 @@ const Card: React.FC<CardProps> = ({ cardData, ...props }) => {
   texture.flipY = false
 
   return (
-    <group {...props} dispose={null}>
+    <group {...props} scale={2} dispose={null}>
       <group position={[0, 0.915, 0]} rotation={[Math.PI / 2, 0, 0]} scale={20}>
         <mesh
           castShadow
