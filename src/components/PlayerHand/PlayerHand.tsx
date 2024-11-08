@@ -13,15 +13,17 @@ const PlayerHand: React.FC = () => {
   return (
     <group>
       {myPlayer?.hand.map((card, index) => {
-        const x = index * 0.6
-        const z = index * 0.03
+        const totalCards = myPlayer.hand.length
+        const startX = -((totalCards - 1) * 0.3) // Center the hand by adjusting starting position
+        const x = startX + index * 0.6
+        const z = index * 0.08
 
         return (
           <Card
             key={index}
             cardData={card}
             position={new Vector3(x, 0, z)}
-            rotation={new Euler(0, 0, 0)}
+            rotation={new Euler(-0.4, 0, 0)}
           />
         )
       })}

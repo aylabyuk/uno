@@ -1,17 +1,17 @@
 import { Environment, OrbitControls } from '@react-three/drei'
-import Deck from './Deck/Deck'
-import PlayerHand from './PlayerHand/PlayerHand'
+import Table from './Table/Table'
 
 export const Experience = () => {
   return (
     <>
-      <OrbitControls
+      {/* <OrbitControls
+        enablePan
         makeDefault
         minPolarAngle={0}
         maxPolarAngle={Math.PI / 2}
-      />
-      {/* <Deck /> */}
-      <PlayerHand />
+      /> */}
+      <Table />
+      {/* <PlayerHand /> */}
       <Environment preset="forest" blur={2} />
     </>
   )

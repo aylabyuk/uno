@@ -8,10 +8,7 @@ const App = () => {
 
   return (
     <>
-      <Canvas
-        shadows
-        camera={{ position: [-1.92452, 2.530358, 4.11017], fov: 80 }}
-      >
+      <Canvas shadows camera={{ position: [0, 56, 0], fov: 30 }}>
         <AccumulativeShadows
           temporal
           frames={100}
