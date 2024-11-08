@@ -1,8 +1,8 @@
 import { usePlayersList } from 'playroomkit'
 import GameEngineContext, { GameEngineContextType } from './GameEngineContext'
-import { Game } from 'uno-engine'
+import { Card, Game } from 'uno-engine'
 import { button, useControls } from 'leva'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 interface GameProviderProps {
   children: React.ReactElement
@@ -10,6 +10,7 @@ interface GameProviderProps {
 
 const GameEngineProvider: React.FC<GameProviderProps> = ({ children }) => {
   const [game, setGame] = useState<Game | null>(null)
+  const [pile, setPile] = useState<Card[]>([])
 
   const players = usePlayersList(true)
 
@@ -18,11 +19,33 @@ const GameEngineProvider: React.FC<GameProviderProps> = ({ children }) => {
     .map(player => player.id)
 
   useControls({
-    ['New Game']: button(() => setGame(new Game(playerIds))),
+    ['New Game']: button(() => {
+      setPile([])
+      setGame(new Game(playerIds))
+    }),
   })
+
+  // set initial card in the pile
+  useEffect(() => {
+    if (!game || pile.length) return
+
+    setPile([game.discardedCard])
+  }, [game, pile.length])
+
+  // listen for changes in the pile
+  useEffect(() => {
+    if (!game) return
+
+    game.on('cardplay', ({ data }) => {
+      console.info('cardplay', { data })
+
+      setPile(current => [...current, data.card])
+    })
+  }, [game])
 
   const gameState: GameEngineContextType = {
     game,
+    pile,
   }
 
   window.game = game

@@ -20,7 +20,7 @@ const PlayerHand: React.FC = () => {
           <Card
             key={card.id}
             cardData={card}
-            position={[x, 2, index / 180 + 14]} // Centered along the X-axis
+            position={[x, 2, index / 100 + 14]} // Centered along the X-axis
             rotation={[-45, 0, 0]} // Face directly toward the camera
           />
         )

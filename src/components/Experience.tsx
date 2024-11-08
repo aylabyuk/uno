@@ -7,6 +7,7 @@ import OponentHand from './OponentHand/OponentHand'
 import useGameEngine from '../providers/GameEngineProvider/useGameEngine'
 import Deck from './Deck/Deck'
 import { PlayerPosition } from '../types/types'
+import DiscardPile from './DiscardPile/DiscardPile'
 
 export const Experience = () => {
   const { game } = useGameEngine()
@@ -26,6 +27,7 @@ export const Experience = () => {
       />
       <Table />
       <Deck />
+      <DiscardPile />
 
       <PlayerHand />
       <OponentHand playerPos={PlayerPosition.Left} player={myOpponents[0]} />

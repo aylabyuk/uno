@@ -36,7 +36,7 @@ const OponentHand: React.FC<OpponentHandProps> = ({ playerPos, player }) => {
 
         x = index * offset - totalWidth / 2 // Center the hand around x = 0
         y = -0.22 // surface of table
-        position = new Vector3(x, index / 100 - y, index / 222 - 10) // Centered along the X-axis
+        position = new Vector3(x, index / 100 - y, index / 200 - 10) // Centered along the X-axis
 
         return (
           <Card
