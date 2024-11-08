@@ -1,0 +1,52 @@
+diff --git a/node_modules/uno-engine/dist/src/card/card.d.ts b/node_modules/uno-engine/dist/src/card/card.d.ts
+index 75b5fd4..92d345e 100644
+--- a/node_modules/uno-engine/dist/src/card/card.d.ts
++++ b/node_modules/uno-engine/dist/src/card/card.d.ts
+@@ -1,10 +1,12 @@
+ import { Color } from './colors';
+ import { Value } from './values';
+ export declare class Card {
++    private _id;
+     private _value;
+     private _color;
+     constructor(value: Value, color?: Color);
+     get value(): Value;
++    get id(): string;
+     set value(value: Value);
+     /**
+      * Index of the card color (from 0 to 3).
+diff --git a/node_modules/uno-engine/dist/uno-engine.esm.js b/node_modules/uno-engine/dist/uno-engine.esm.js
+index 5f88b19..ed27d4b 100644
+--- a/node_modules/uno-engine/dist/uno-engine.esm.js
++++ b/node_modules/uno-engine/dist/uno-engine.esm.js
+@@ -73,14 +73,30 @@ function isValidValue(value) {
+     return values.indexOf(value) !== -1;
+ }
+ 
++function randomId(length) {
++  const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
++  let result = '';
++  for (let i = 0; i < length; i++) {
++    result += characters.charAt(Math.floor(Math.random() * characters.length));
++  }
++  return result;
++}
++
+ class Card {
+     constructor(value, color) {
+         if (!isWild(value) && color === undefined) {
+             throw Error('Only wild cards can be initialized with no color');
+         }
++        this.id = randomId(12)
+         this.value = value;
+         this.color = color;
+     }
++    get id() {
++        return this._id;
++    }
++    set id(id) {
++        this._id = id;
++    }
+     get value() {
+         return this._value;
+     }
