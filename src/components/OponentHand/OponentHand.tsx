@@ -1,25 +1,20 @@
 import React from 'react'
-import useGameEngine from '../../providers/GameEngineProvider/useGameEngine'
-import { me } from 'playroomkit'
 import Card from '../Card/Card'
 import { Euler, Vector3 } from 'three'
+import { Player } from 'uno-engine/dist/src/player'
 
 export enum PlayerPosition {
-  Left = 'left',
-  Right = 'right',
-  Middle = 'middle',
+  Left = 0,
+  Right = 1,
+  Middle = 2,
 }
 
 interface OpponentHandProps {
   playerPos: PlayerPosition
+  player?: Player
 }
 
-const OponentHand: React.FC<OpponentHandProps> = ({ playerPos }) => {
-  const { game } = useGameEngine()
-  const player = me()
-
-  const myPlayer = game?.getPlayer(player.id)
-
+const OponentHand: React.FC<OpponentHandProps> = ({ playerPos, player }) => {
   let groupRotation = new Euler(0, 0, 0)
 
   if (playerPos === PlayerPosition.Left) {
@@ -36,9 +31,9 @@ const OponentHand: React.FC<OpponentHandProps> = ({ playerPos }) => {
 
   return (
     <group position={new Vector3(0, 0.2, 0)} rotation={groupRotation}>
-      {myPlayer?.hand.reverse().map((card, index) => {
+      {player?.hand.reverse().map((card, index) => {
         const offset = 1.5 // Adjust for spacing/overlap between cards
-        const totalWidth = (myPlayer.hand.length - 1) * offset // Total width of the hand
+        const totalWidth = (player.hand.length - 1) * offset // Total width of the hand
         let x = 0
         let y = 0
 

@@ -8,6 +8,7 @@ import { NUM_OF_PLAYERS_REQUIRED } from './constants/constants'
 
 insertCoin({
   maxPlayersPerRoom: NUM_OF_PLAYERS_REQUIRED,
+  enableBots: true,
 }).then(() => {
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
