@@ -5,6 +5,8 @@ export type GameEngineContextType = {
   game: Game | null
 }
 
-const GameEngineContext = createContext<GameEngineContextType>({ game: null })
+const GameEngineContext = createContext<GameEngineContextType>({
+  game: null,
+})
 
 export default GameEngineContext

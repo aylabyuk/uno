@@ -2,12 +2,7 @@ import React from 'react'
 import Card from '../Card/Card'
 import { Euler, Vector3 } from 'three'
 import { Player } from 'uno-engine/dist/src/player'
-
-export enum PlayerPosition {
-  Left = 0,
-  Right = 1,
-  Middle = 2,
-}
+import { PlayerPosition } from '../../types/types'
 
 interface OpponentHandProps {
   playerPos: PlayerPosition

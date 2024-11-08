@@ -1,10 +1,12 @@
 import { Environment, OrbitControls } from '@react-three/drei'
+import { me } from 'playroomkit'
+
 import Table from './Table/Table'
 import PlayerHand from './PlayerHand/PlayerHand'
-import OponentHand, { PlayerPosition } from './OponentHand/OponentHand'
+import OponentHand from './OponentHand/OponentHand'
 import useGameEngine from '../providers/GameEngineProvider/useGameEngine'
-import { me } from 'playroomkit'
 import Deck from './Deck/Deck'
+import { PlayerPosition } from '../types/types'
 
 export const Experience = () => {
   const { game } = useGameEngine()
