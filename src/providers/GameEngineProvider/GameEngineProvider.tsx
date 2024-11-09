@@ -43,13 +43,33 @@ const GameEngineProvider: React.FC<GameProviderProps> = ({ children }) => {
 
     if (!game) throw new Error('Game not yet initialized')
 
-    setCurrentPlayer(game.currentPlayer.name, true)
-    setNextPlayer(game.nextPlayer.name, true)
-    setCardsInDeck(serializedCards(game.deck.cards), true)
-    setCardsOnPile(cardsOnPile.concat(serializedCard(game.discardedCard)))
-    setPlayingDirection(game.playingDirection)
+    if (game.currentPlayer.name !== currentPlayer) {
+      setCurrentPlayer(game.currentPlayer.name, true)
+    }
+
+    if (game.nextPlayer.name !== nextPlayer) {
+      setNextPlayer(game.nextPlayer.name)
+    }
+
+    const serializedDeck = serializedCards(game.deck.cards)
+    if (serializedDeck !== cardsInDeck) {
+      setCardsInDeck(serializedDeck, true)
+    }
+
+    const serializeDiscardedCard = serializedCard(game.discardedCard)
+    if (serializeDiscardedCard !== cardsOnPile[cardsOnPile.length - 1]) {
+      setCardsOnPile(cardsOnPile.concat(serializeDiscardedCard))
+    }
+
+    if (game.playingDirection !== playingDirection) {
+      setPlayingDirection(game.playingDirection)
+    }
   }, [
+    cardsInDeck,
     cardsOnPile,
+    currentPlayer,
+    nextPlayer,
+    playingDirection,
     setCardsInDeck,
     setCardsOnPile,
     setCurrentPlayer,
@@ -72,6 +92,7 @@ const GameEngineProvider: React.FC<GameProviderProps> = ({ children }) => {
       const playerNames = players.map(player => player.getProfile().name)
       const newGame = new Game(playerNames)
 
+      console.info('GAME CREATED')
       gameRef.current = newGame
 
       updateGameState()
@@ -87,11 +108,7 @@ const GameEngineProvider: React.FC<GameProviderProps> = ({ children }) => {
     players,
   }
 
-  console.log(
-    'playerNames',
-    players.map(player => player.getProfile().name),
-  )
-  // console.log('gameState', gameState)
+  console.log('gameState', gameState)
 
   return (
     <GameEngineContext.Provider value={gameState}>
