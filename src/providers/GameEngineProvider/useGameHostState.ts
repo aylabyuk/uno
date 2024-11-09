@@ -48,6 +48,8 @@ const useGameHostState = (gameRef: MutableRefObject<Game | null>) => {
   const updateGameState = useCallback(() => {
     if (!isHost) return
 
+    console.log('update requested')
+
     const game = gameRef.current
 
     if (!game) throw new Error('Game not yet initialized')

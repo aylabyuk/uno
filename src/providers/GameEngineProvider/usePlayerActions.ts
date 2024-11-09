@@ -1,29 +1,41 @@
-import { PlayerState, usePlayerState } from 'playroomkit'
+import { me, usePlayerState } from 'playroomkit'
 import { Card } from 'uno-engine'
 import { PlayerActionType } from '../../types/types'
+import { serializedCard } from '../../utils/CardSerializer/serializeCards'
 
-const usePlayerActions = (player: PlayerState) => {
-  const [, setAction] = usePlayerState<PlayerActionType>(player, 'action', {
+const usePlayerActions = () => {
+  const myPlayer = me()
+
+  const [, setAction] = usePlayerState<PlayerActionType>(myPlayer, 'action', {
     type: 'idle',
   })
 
   const draw = () => {
-    setAction({
-      type: 'draw',
-    })
+    setAction(
+      {
+        type: 'draw',
+      },
+      true,
+    )
   }
 
   const play = (card: Card) => {
-    setAction({
-      type: 'play',
-      card,
-    })
+    setAction(
+      {
+        type: 'play',
+        card: serializedCard(card),
+      },
+      true,
+    )
   }
 
   const pass = () => {
-    setAction({
-      type: 'pass',
-    })
+    setAction(
+      {
+        type: 'pass',
+      },
+      true,
+    )
   }
 
   return {

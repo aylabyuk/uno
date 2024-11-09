@@ -41,7 +41,7 @@ const GameEngineProvider: React.FC<GameProviderProps> = ({ children }) => {
     playingDirection,
   }
 
-  console.log('gameState', gameState)
+  // console.log('gameState', gameState)
 
   return (
     <GameEngineContext.Provider value={gameState}>

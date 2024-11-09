@@ -4,10 +4,16 @@ import Card from '../Card/Card'
 import { Vector3 } from 'three'
 import sortCards from '../../utils/sortCards'
 import useGameEngine from '../../providers/GameEngineProvider/useGameEngine'
-import { useControls } from 'leva'
+import { button, useControls } from 'leva'
+import usePlayerActions from '../../providers/GameEngineProvider/usePlayerActions'
 
 const PlayerHand: React.FC = () => {
-  const { test } = useControls({ test: '' })
+  const { draw, pass, play } = usePlayerActions()
+
+  useControls({
+    draw: button(() => draw()),
+    pass: button(() => pass()),
+  })
 
   const { cardsOnPile, players, currentPlayer } = useGameEngine()
   const myName = me().getProfile().name
@@ -38,6 +44,7 @@ const PlayerHand: React.FC = () => {
             cardData={card}
             position={position} // Centered along the X-axis
             rotation={[-45, 0, 0]} // Face directly toward the camera
+            onClick={() => play(card)}
           />
         )
       })}

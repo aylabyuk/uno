@@ -37,5 +37,5 @@ export type GameEngineContextType = {
 }
 
 export type PlayerActionType =
-  | { type: 'play'; card: Card }
+  | { type: 'play'; card: SerializedCard }
   | { type: 'idle' | 'pass' | 'draw' }
