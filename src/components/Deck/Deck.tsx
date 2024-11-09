@@ -5,14 +5,14 @@ import useGameEngine from '../../providers/GameEngineProvider/useGameEngine'
 import Card from '../Card/Card'
 
 const Deck: React.FC = () => {
-  const { game } = useGameEngine()
+  const { cardsInDeck } = useGameEngine()
 
   return (
     <group
       position={new Vector3(-5, 0.22, -6)}
       rotation={new Euler(0, Math.PI / 2.8, 0)}
     >
-      {game?.deck.cards.map((card, index) => (
+      {cardsInDeck.map((card, index) => (
         <Card
           key={card.id}
           cardData={card}

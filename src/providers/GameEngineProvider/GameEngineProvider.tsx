@@ -1,6 +1,8 @@
 import { useMultiplayerState, usePlayersList } from 'playroomkit'
 import GameEngineContext from './GameEngineContext'
-import { Card } from 'uno-engine'
+import { GameDirection } from 'uno-engine/dist/src/game-directions'
+import { SerializedCard } from '../../types/types'
+import { getUnoCards } from '../../utils/getUnoCards'
 
 interface GameProviderProps {
   children: React.ReactElement
@@ -15,23 +17,36 @@ const GameEngineProvider: React.FC<GameProviderProps> = ({ children }) => {
     'nextPlayer',
     '',
   )
-  const [cardsOnDeck, setCardsOnDeck] = useMultiplayerState<Card[]>(
-    'cardsOnDeck',
+  const [cardsInDeck, setcardsInDeck] = useMultiplayerState<SerializedCard[]>(
+    'cardsInDeck',
     [],
   )
-  const [cardsOnPile, setCardsOnPile] = useMultiplayerState<Card[]>(
+  const [cardsOnPile, setCardsOnPile] = useMultiplayerState<SerializedCard[]>(
     'cardsOnPile',
     [],
   )
-  const [playingDirection, setPlayingDirection] = useMultiplayerState<number>(
-    'playingDirection',
-    1,
-  )
+  const [playingDirection, setPlayingDirection] =
+    useMultiplayerState<GameDirection>(
+      'playingDirection',
+      GameDirection.CLOCKWISE,
+    )
+
   const players = usePlayersList(true)
   players.sort((a, b) => a.id.localeCompare(b.id)) // sort player so it is in consistent order
 
+  const gameState = {
+    currentPlayer,
+    nextPlayer,
+    cardsInDeck: getUnoCards(cardsInDeck),
+    cardsOnPile: getUnoCards(cardsOnPile),
+    playingDirection,
+    players,
+  }
+
   return (
-    <GameEngineContext.Provider value={}>{children}</GameEngineContext.Provider>
+    <GameEngineContext.Provider value={gameState}>
+      {children}
+    </GameEngineContext.Provider>
   )
 }
 
