@@ -1,6 +1,5 @@
 import { PlayerState } from 'playroomkit'
 import { Card } from 'uno-engine'
-import { GameDirection } from 'uno-engine/dist/src/game-directions'
 
 export enum PlayerPosition {
   Left = 0,
@@ -8,10 +7,15 @@ export enum PlayerPosition {
   Middle = 2,
 }
 
+export enum GameDirection {
+  CLOCKWISE = 1,
+  COUNTER_CLOCKWISE = 2,
+}
+
 export type SerializedCard = {
-  id: string
-  value: number
-  color: number
+  _id: string
+  _value: number
+  _color: number
 }
 
 export type GameEngineContextType = {
