@@ -8,4 +8,8 @@ const getUnoPlayer = (player: SerializedPlayer): UnoPlayer => {
   }
 }
 
-export { getUnoPlayer }
+const getUnoPlayers = (players: SerializedPlayer[]): UnoPlayer[] => {
+  return players.map(getUnoPlayer)
+}
+
+export { getUnoPlayer, getUnoPlayers }

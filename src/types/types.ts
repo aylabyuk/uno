@@ -1,4 +1,3 @@
-import { PlayerState } from 'playroomkit'
 import { Card } from 'uno-engine'
 
 export enum PlayerPosition {
@@ -34,5 +33,5 @@ export type GameEngineContextType = {
   cardsInDeck: Card[]
   cardsOnPile: Card[]
   playingDirection: GameDirection
-  players: PlayerState[]
+  players: UnoPlayer[]
 }
