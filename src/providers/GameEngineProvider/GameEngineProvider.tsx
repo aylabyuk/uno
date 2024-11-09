@@ -5,14 +5,20 @@ import {
   useIsHost,
 } from 'playroomkit'
 import GameEngineContext from './GameEngineContext'
-import { GameDirection, SerializedCard } from '../../types/types'
+import {
+  GameDirection,
+  SerializedCard,
+  SerializedPlayer,
+} from '../../types/types'
 import { getUnoCards } from '../../utils/CardSerializer/getUnoCards'
 import { useCallback, useEffect, useRef } from 'react'
 import { Game } from 'uno-engine'
 import {
   serializedCard,
   serializedCards,
-} from '../../utils/CardSerializer/serializeCard'
+} from '../../utils/CardSerializer/serializeCards'
+import { serializedPlayer } from '../../utils/PlayerSerializer/serializePLayers'
+import { getUnoPlayer } from '../../utils/PlayerSerializer/getUnoPlayers'
 
 interface GameProviderProps {
   children: React.ReactElement
@@ -20,16 +26,14 @@ interface GameProviderProps {
 
 const GameEngineProvider: React.FC<GameProviderProps> = ({ children }) => {
   const isHost = useIsHost()
+
+  // !Important: gameRef is only available on HOST, do not use on other client
   const gameRef = useRef<Game | null>(null)
 
-  const [currentPlayer, setCurrentPlayer] = useMultiplayerState<string>(
-    'currentPlayer',
-    '',
-  )
-  const [nextPlayer, setNextPlayer] = useMultiplayerState<string>(
-    'nextPlayer',
-    '',
-  )
+  const [currentPlayer, setCurrentPlayer] =
+    useMultiplayerState<SerializedPlayer | null>('currentPlayer', null)
+  const [nextPlayer, setNextPlayer] =
+    useMultiplayerState<SerializedPlayer | null>('nextPlayer', null)
   const [cardsInDeck, setCardsInDeck] = useMultiplayerState<SerializedCard[]>(
     'cardsInDeck',
     [],
@@ -55,12 +59,12 @@ const GameEngineProvider: React.FC<GameProviderProps> = ({ children }) => {
 
     if (!game) throw new Error('Game not yet initialized')
 
-    if (game.currentPlayer.name !== currentPlayer) {
-      setCurrentPlayer(game.currentPlayer.name, true)
+    if (game.currentPlayer.name !== currentPlayer?.name) {
+      setCurrentPlayer(serializedPlayer(game.currentPlayer), true)
     }
 
-    if (game.nextPlayer.name !== nextPlayer) {
-      setNextPlayer(game.nextPlayer.name)
+    if (game.nextPlayer.name !== nextPlayer?.name) {
+      setNextPlayer(serializedPlayer(game.nextPlayer), true)
     }
 
     const serializedDeck = serializedCards(game.deck.cards)
@@ -70,11 +74,11 @@ const GameEngineProvider: React.FC<GameProviderProps> = ({ children }) => {
 
     const serializeDiscardedCard = serializedCard(game.discardedCard)
     if (serializeDiscardedCard !== cardsOnPile[cardsOnPile.length - 1]) {
-      setCardsOnPile(cardsOnPile.concat(serializeDiscardedCard))
+      setCardsOnPile(cardsOnPile.concat(serializeDiscardedCard), true)
     }
 
     if (game.playingDirection !== playingDirection) {
-      setPlayingDirection(game.playingDirection)
+      setPlayingDirection(game.playingDirection, true)
     }
   }, [
     cardsInDeck,
@@ -115,8 +119,8 @@ const GameEngineProvider: React.FC<GameProviderProps> = ({ children }) => {
   }, [isHost, players, updateGameState])
 
   const gameState = {
-    currentPlayer: gameRef.current?.getPlayer(currentPlayer) || null,
-    nextPlayer: gameRef.current?.getPlayer(nextPlayer) || null,
+    currentPlayer: currentPlayer && getUnoPlayer(currentPlayer),
+    nextPlayer: nextPlayer && getUnoPlayer(nextPlayer),
     cardsInDeck: getUnoCards(cardsInDeck),
     cardsOnPile: getUnoCards(cardsOnPile),
     playingDirection,

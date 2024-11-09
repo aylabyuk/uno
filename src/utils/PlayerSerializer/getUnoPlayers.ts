@@ -1,0 +1,11 @@
+import { SerializedPlayer, UnoPlayer } from '../../types/types'
+import { getUnoCards } from '../CardSerializer/getUnoCards'
+
+const getUnoPlayer = (player: SerializedPlayer): UnoPlayer => {
+  return {
+    name: player.name,
+    hand: getUnoCards(player.hand),
+  }
+}
+
+export { getUnoPlayer }

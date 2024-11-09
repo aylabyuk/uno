@@ -1,6 +1,5 @@
 import { PlayerState } from 'playroomkit'
 import { Card } from 'uno-engine'
-import { Player } from 'uno-engine/dist/src/player'
 
 export enum PlayerPosition {
   Left = 0,
@@ -19,9 +18,19 @@ export type SerializedCard = {
   _color: number
 }
 
+export type SerializedPlayer = {
+  name: string
+  hand: SerializedCard[]
+}
+
+export type UnoPlayer = {
+  name: string
+  hand: Card[]
+}
+
 export type GameEngineContextType = {
-  currentPlayer: Player | null
-  nextPlayer: Player | null
+  currentPlayer: UnoPlayer | null
+  nextPlayer: UnoPlayer | null
   cardsInDeck: Card[]
   cardsOnPile: Card[]
   playingDirection: GameDirection
