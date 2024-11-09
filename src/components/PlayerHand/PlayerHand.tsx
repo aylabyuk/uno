@@ -1,9 +1,9 @@
 import React from 'react'
-import useGameEngine from '../../providers/GameEngineProvider/useGameEngine'
 import { me } from 'playroomkit'
 import Card from '../Card/Card'
 import { Vector3 } from 'three'
 import sortCards from '../../utils/sortCards'
+import useGameEngine from '../../providers/GameEngineProvider/useGameEngine'
 
 const PlayerHand: React.FC = () => {
   const { game } = useGameEngine()
@@ -37,7 +37,11 @@ const PlayerHand: React.FC = () => {
             cardData={card}
             position={position} // Centered along the X-axis
             rotation={[-45, 0, 0]} // Face directly toward the camera
-            onClick={() => game.play(card)}
+            onClick={() => {
+              if (!isCurrentPlayer) return
+
+              game.play(card)
+            }}
           />
         )
       })}

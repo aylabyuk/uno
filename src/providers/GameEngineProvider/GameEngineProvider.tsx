@@ -1,59 +1,37 @@
 import { usePlayersList } from 'playroomkit'
-import GameEngineContext, { GameEngineContextType } from './GameEngineContext'
-import { Card, Game } from 'uno-engine'
-import { button, useControls } from 'leva'
-import { useEffect, useState } from 'react'
+import GameEngineContext from './GameEngineContext'
+import { Game } from 'uno-engine'
+import { useCallback, useEffect, useState } from 'react'
 
 interface GameProviderProps {
   children: React.ReactElement
 }
 
 const GameEngineProvider: React.FC<GameProviderProps> = ({ children }) => {
-  const [game, setGame] = useState<Game | null>(null)
-  const [pile, setPile] = useState<Card[]>([])
+  const [count, setCount] = useState(0)
 
-  const players = usePlayersList(true)
-
-  const playerNames = players
+  const playerNames = usePlayersList(true)
     .sort((a, b) => a.getProfile().name.localeCompare(b.getProfile().name)) // sort players so it is consistent order
     .map(player => player.getProfile().name)
 
-  console.log(playerNames)
+  const update = useCallback(() => setCount(val => (val += 1)), [])
 
-  useControls({
-    ['New Game']: button(() => {
-      setPile([])
-      setGame(new Game(playerNames))
-    }),
-  })
-
-  // set initial card in the pile
   useEffect(() => {
-    if (!game || pile.length) return
+    if (count === 0) {
+      window.game = new Game(playerNames)
 
-    setPile([game.discardedCard])
-  }, [game, pile.length])
-
-  // listen for changes in the pile
-  useEffect(() => {
-    if (!game) return
-
-    game.on('cardplay', ({ data }) => {
-      console.info('cardplay', { data })
-
-      setPile(current => [...current, data.card])
-    })
-  }, [game])
-
-  const gameState: GameEngineContextType = {
-    game,
-    pile,
-  }
-
-  window.game = game
+      window.game.on('beforedraw', update)
+      window.game.on('draw', update)
+      window.game.on('beforepass', update)
+      window.game.on('beforecardplay', update)
+      window.game.on('cardplay', update)
+      window.game.on('nextplayer', update)
+      window.game.on('end', update)
+    }
+  }, [playerNames, count, update])
 
   return (
-    <GameEngineContext.Provider value={gameState}>
+    <GameEngineContext.Provider value={{ game: window.game, pile: [] }}>
       {children}
     </GameEngineContext.Provider>
   )
