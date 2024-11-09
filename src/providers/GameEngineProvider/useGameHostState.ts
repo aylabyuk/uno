@@ -20,7 +20,7 @@ import usePlayers from './usePlayers'
 
 const useGameHostState = (gameRef: MutableRefObject<Game | null>) => {
   const isHost = useIsHost()
-  const players = usePlayers()
+  const { players } = usePlayers()
 
   const [currentPlayer, setCurrentPlayer] =
     useMultiplayerState<SerializedPlayer | null>('currentPlayer', null)
@@ -47,8 +47,6 @@ const useGameHostState = (gameRef: MutableRefObject<Game | null>) => {
   // Update the game (HOST)
   const updateGameState = useCallback(() => {
     if (!isHost) return
-
-    console.log('update requested')
 
     const game = gameRef.current
 
