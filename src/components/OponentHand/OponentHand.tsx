@@ -1,13 +1,12 @@
 import React from 'react'
 import Card from '../Card/Card'
 import { Euler, Vector3 } from 'three'
-import { Player } from 'uno-engine/dist/src/player'
-import { PlayerPosition } from '../../types/types'
+import { PlayerPosition, UnoPlayer } from '../../types/types'
 import sortCards from '../../utils/sortCards'
 
 interface OpponentHandProps {
   playerPos: PlayerPosition
-  player?: Player
+  player?: UnoPlayer
 }
 
 const OponentHand: React.FC<OpponentHandProps> = ({ playerPos, player }) => {
@@ -28,8 +27,8 @@ const OponentHand: React.FC<OpponentHandProps> = ({ playerPos, player }) => {
   return (
     <group position={new Vector3(0, 0.2, 0)} rotation={groupRotation}>
       {player?.hand
-        .reverse()
         .sort(sortCards)
+        .reverse()
         .map((card, index) => {
           const offset = 1.5 // Adjust for spacing/overlap between cards
           const totalWidth = (player.hand.length - 1) * offset // Total width of the hand

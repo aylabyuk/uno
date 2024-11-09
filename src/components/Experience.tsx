@@ -10,15 +10,14 @@ import { PlayerPosition } from '../types/types'
 import DiscardPile from './DiscardPile/DiscardPile'
 
 export const Experience = () => {
-  const { game } = useGameEngine()
+  const { players } = useGameEngine()
 
   const myPlayer = me()
 
-  if (!game?.players) return
+  if (!players) return
 
   const myOpponents =
-    game.players.filter(player => player.name !== myPlayer.getProfile().name) ||
-    []
+    players.filter(player => player.name !== myPlayer.getProfile().name) || []
 
   return (
     <>
@@ -30,7 +29,7 @@ export const Experience = () => {
       />
       <Table />
       <Deck />
-      {/* <DiscardPile /> */}
+      <DiscardPile />
 
       <PlayerHand />
       <OponentHand playerPos={PlayerPosition.Left} player={myOpponents[0]} />

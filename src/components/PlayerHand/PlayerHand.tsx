@@ -6,13 +6,12 @@ import sortCards from '../../utils/sortCards'
 import useGameEngine from '../../providers/GameEngineProvider/useGameEngine'
 
 const PlayerHand: React.FC = () => {
-  const { game } = useGameEngine()
+  const { cardsOnPile, players, currentPlayer } = useGameEngine()
   const myName = me().getProfile().name
 
-  const myPlayer = game?.getPlayer(myName)
-  const isCurrentPlayer = game?.currentPlayer.name === myName
-
-  if (!game) return
+  const myPlayer = players.find(player => player.name === myName)
+  const isCurrentPlayer = currentPlayer?.name === myName
+  const discardedCard = cardsOnPile[cardsOnPile.length - 1]
 
   return (
     <group>
@@ -21,8 +20,7 @@ const PlayerHand: React.FC = () => {
         const totalWidth = (myPlayer.hand.length - 1) * offset // Total width of the hand
         const x = index * offset - totalWidth / 2 // Center the hand around x = 0
 
-        const shouldShowMatches =
-          card.matches(game.discardedCard) && isCurrentPlayer
+        const shouldShowMatches = card.matches(discardedCard) && isCurrentPlayer
 
         // Define position if matches
         const yPosition = shouldShowMatches ? 2.2 : 2 // Adjust y only for matching card
@@ -37,11 +35,6 @@ const PlayerHand: React.FC = () => {
             cardData={card}
             position={position} // Centered along the X-axis
             rotation={[-45, 0, 0]} // Face directly toward the camera
-            onClick={() => {
-              if (!isCurrentPlayer) return
-
-              game.play(card)
-            }}
           />
         )
       })}
