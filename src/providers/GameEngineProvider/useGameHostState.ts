@@ -20,7 +20,7 @@ import usePlayers from './usePlayers'
 
 const useGameHostState = (gameRef: MutableRefObject<Game | null>) => {
   const isHost = useIsHost()
-  const { players } = usePlayers()
+  const players = usePlayers()
 
   const [currentPlayer, setCurrentPlayer] =
     useMultiplayerState<SerializedPlayer | null>('currentPlayer', null)

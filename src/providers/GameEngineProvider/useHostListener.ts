@@ -11,12 +11,20 @@ const useHostListener = (
 ) => {
   const isHost = useIsHost()
 
-  const { currentPlayerState } = usePlayers()
-
-  const action = currentPlayerState?.getState('action') as PlayerActionType
+  const players = usePlayers()
+  const currentPlayerName = gameRef.current?.currentPlayer.name
+  const currentPlayer = players.find(
+    player => player.getProfile().name === currentPlayerName,
+  )
+  const action = currentPlayer?.getState('action') as PlayerActionType
 
   useEffect(() => {
-    if (!isHost || !gameRef.current || !currentPlayerState) return
+    if (!isHost || !gameRef.current || !currentPlayer) return
+
+    console.log({
+      actionType: action.type,
+      player: currentPlayer.getProfile().name,
+    })
 
     try {
       switch (action.type) {
@@ -34,7 +42,7 @@ const useHostListener = (
           break
       }
 
-      currentPlayerState.setState(
+      currentPlayer.setState(
         'action',
         {
           type: 'idle',
@@ -43,9 +51,9 @@ const useHostListener = (
       )
       requestUpdate()
     } catch (error) {
-      console.error('HOST', error)
+      console.log('HOST', error)
     }
-  }, [action, currentPlayerState, gameRef, isHost, requestUpdate])
+  }, [action, currentPlayer, gameRef, isHost, requestUpdate])
 }
 
 export default useHostListener
