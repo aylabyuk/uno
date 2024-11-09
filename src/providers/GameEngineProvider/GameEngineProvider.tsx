@@ -9,7 +9,8 @@ import {
 import useGameHostState from './useGameHostState'
 import { useRef } from 'react'
 import { Game } from 'uno-engine'
-import usePlayerActions from './usePlayerActions'
+import { GameEngineContextType } from '../../types/types'
+import useHostListener from './useHostListener'
 
 interface GameProviderProps {
   children: React.ReactElement
@@ -29,7 +30,9 @@ const GameEngineProvider: React.FC<GameProviderProps> = ({ children }) => {
     playingDirection,
   } = useGameHostState(gameRef)
 
-  const gameState = {
+  useHostListener(gameRef, requestUpdate)
+
+  const gameState: GameEngineContextType = {
     currentPlayer: currentPlayer && getUnoPlayer(currentPlayer),
     nextPlayer: nextPlayer && getUnoPlayer(nextPlayer),
     cardsInDeck: getUnoCards(cardsInDeck),

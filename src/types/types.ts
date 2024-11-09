@@ -35,3 +35,7 @@ export type GameEngineContextType = {
   playingDirection: GameDirection
   players: UnoPlayer[]
 }
+
+export type PlayerActionType =
+  | { type: 'play'; card: Card }
+  | { type: 'idle' | 'pass' | 'draw' }
