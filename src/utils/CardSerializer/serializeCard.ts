@@ -1,5 +1,5 @@
 import { Card } from 'uno-engine'
-import { SerializedCard } from '../types/types'
+import { SerializedCard } from '../../types/types'
 
 const serializedCard = (card: Card): SerializedCard => {
   return {

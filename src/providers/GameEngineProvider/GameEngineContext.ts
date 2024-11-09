@@ -3,8 +3,8 @@ import { createContext } from 'react'
 import { GameDirection, GameEngineContextType } from '../../types/types'
 
 const GameEngineContext = createContext<GameEngineContextType>({
-  currentPlayer: '',
-  nextPlayer: '',
+  currentPlayer: null,
+  nextPlayer: null,
   cardsInDeck: [],
   cardsOnPile: [],
   playingDirection: GameDirection.CLOCKWISE,

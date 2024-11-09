@@ -6,10 +6,13 @@ import {
 } from 'playroomkit'
 import GameEngineContext from './GameEngineContext'
 import { GameDirection, SerializedCard } from '../../types/types'
-import { getUnoCards } from '../../utils/getUnoCards'
+import { getUnoCards } from '../../utils/CardSerializer/getUnoCards'
 import { useCallback, useEffect, useRef } from 'react'
 import { Game } from 'uno-engine'
-import { serializedCard, serializedCards } from '../../utils/serializeCard'
+import {
+  serializedCard,
+  serializedCards,
+} from '../../utils/CardSerializer/serializeCard'
 
 interface GameProviderProps {
   children: React.ReactElement
@@ -112,8 +115,8 @@ const GameEngineProvider: React.FC<GameProviderProps> = ({ children }) => {
   }, [isHost, players, updateGameState])
 
   const gameState = {
-    currentPlayer,
-    nextPlayer,
+    currentPlayer: gameRef.current?.getPlayer(currentPlayer) || null,
+    nextPlayer: gameRef.current?.getPlayer(nextPlayer) || null,
     cardsInDeck: getUnoCards(cardsInDeck),
     cardsOnPile: getUnoCards(cardsOnPile),
     playingDirection,
