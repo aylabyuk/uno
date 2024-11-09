@@ -14,10 +14,11 @@ export const Experience = () => {
 
   const myPlayer = me()
 
+  if (!game?.players) return
+
   const myOpponents =
-    game?.players.filter(
-      player => player.name !== myPlayer.getProfile().name,
-    ) || []
+    game.players.filter(player => player.name !== myPlayer.getProfile().name) ||
+    []
 
   return (
     <>
@@ -29,7 +30,7 @@ export const Experience = () => {
       />
       <Table />
       <Deck />
-      <DiscardPile />
+      {/* <DiscardPile /> */}
 
       <PlayerHand />
       <OponentHand playerPos={PlayerPosition.Left} player={myOpponents[0]} />

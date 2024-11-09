@@ -1,39 +1,37 @@
-import { usePlayersList } from 'playroomkit'
+import { useMultiplayerState, usePlayersList } from 'playroomkit'
 import GameEngineContext from './GameEngineContext'
-import { Game } from 'uno-engine'
-import { useCallback, useEffect, useState } from 'react'
+import { Card } from 'uno-engine'
 
 interface GameProviderProps {
   children: React.ReactElement
 }
 
 const GameEngineProvider: React.FC<GameProviderProps> = ({ children }) => {
-  const [count, setCount] = useState(0)
-
-  const playerNames = usePlayersList(true)
-    .sort((a, b) => a.getProfile().name.localeCompare(b.getProfile().name)) // sort players so it is consistent order
-    .map(player => player.getProfile().name)
-
-  const update = useCallback(() => setCount(val => (val += 1)), [])
-
-  useEffect(() => {
-    if (count === 0) {
-      window.game = new Game(playerNames)
-
-      window.game.on('beforedraw', update)
-      window.game.on('draw', update)
-      window.game.on('beforepass', update)
-      window.game.on('beforecardplay', update)
-      window.game.on('cardplay', update)
-      window.game.on('nextplayer', update)
-      window.game.on('end', update)
-    }
-  }, [playerNames, count, update])
+  const [currentPlayer, setCurrentPlayer] = useMultiplayerState<string>(
+    'currentPlayer',
+    '',
+  )
+  const [nextPlayer, setNextPlayer] = useMultiplayerState<string>(
+    'nextPlayer',
+    '',
+  )
+  const [cardsOnDeck, setCardsOnDeck] = useMultiplayerState<Card[]>(
+    'cardsOnDeck',
+    [],
+  )
+  const [cardsOnPile, setCardsOnPile] = useMultiplayerState<Card[]>(
+    'cardsOnPile',
+    [],
+  )
+  const [playingDirection, setPlayingDirection] = useMultiplayerState<number>(
+    'playingDirection',
+    1,
+  )
+  const players = usePlayersList(true)
+  players.sort((a, b) => a.id.localeCompare(b.id)) // sort player so it is in consistent order
 
   return (
-    <GameEngineContext.Provider value={{ game: window.game, pile: [] }}>
-      {children}
-    </GameEngineContext.Provider>
+    <GameEngineContext.Provider value={}>{children}</GameEngineContext.Provider>
   )
 }
 

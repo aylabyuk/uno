@@ -1,14 +1,7 @@
 import { createContext } from 'react'
-import { Card, Game } from 'uno-engine'
 
-export type GameEngineContextType = {
-  game: Game | null
-  pile: Card[]
-}
+export type GameEngineContextType = {}
 
-const GameEngineContext = createContext<GameEngineContextType>({
-  game: null,
-  pile: [],
-})
+const GameEngineContext = createContext<GameEngineContextType>({})
 
 export default GameEngineContext
