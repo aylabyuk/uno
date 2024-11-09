@@ -1,4 +1,9 @@
-import { useMultiplayerState, usePlayersList, addBot } from 'playroomkit'
+import {
+  useMultiplayerState,
+  usePlayersList,
+  addBot,
+  useIsHost,
+} from 'playroomkit'
 import GameEngineContext from './GameEngineContext'
 import { GameDirection, SerializedCard } from '../../types/types'
 import { getUnoCards } from '../../utils/getUnoCards'
@@ -11,6 +16,7 @@ interface GameProviderProps {
 }
 
 const GameEngineProvider: React.FC<GameProviderProps> = ({ children }) => {
+  const isHost = useIsHost()
   const gameRef = useRef<Game | null>(null)
 
   const [currentPlayer, setCurrentPlayer] = useMultiplayerState<string>(
@@ -38,7 +44,10 @@ const GameEngineProvider: React.FC<GameProviderProps> = ({ children }) => {
   const players = usePlayersList(true)
   players.sort((a, b) => a.id.localeCompare(b.id)) // sort player so it is in consistent order
 
+  // Update the game (HOST)
   const updateGameState = useCallback(() => {
+    if (!isHost) return
+
     const game = gameRef.current
 
     if (!game) throw new Error('Game not yet initialized')
@@ -68,6 +77,7 @@ const GameEngineProvider: React.FC<GameProviderProps> = ({ children }) => {
     cardsInDeck,
     cardsOnPile,
     currentPlayer,
+    isHost,
     nextPlayer,
     playingDirection,
     setCardsInDeck,
@@ -77,8 +87,10 @@ const GameEngineProvider: React.FC<GameProviderProps> = ({ children }) => {
     setPlayingDirection,
   ])
 
-  // Initialize the game
+  // Initialize the game (HOST)
   useEffect(() => {
+    if (!isHost) return
+
     const fillPlayers = async () => {
       await addBot()
     }
@@ -92,12 +104,12 @@ const GameEngineProvider: React.FC<GameProviderProps> = ({ children }) => {
       const playerNames = players.map(player => player.getProfile().name)
       const newGame = new Game(playerNames)
 
-      console.info('GAME CREATED')
+      console.info('GAME CREATED', { players: playerNames, game: newGame })
       gameRef.current = newGame
 
       updateGameState()
     }
-  }, [players, updateGameState])
+  }, [isHost, players, updateGameState])
 
   const gameState = {
     currentPlayer,
