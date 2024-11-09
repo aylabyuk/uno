@@ -1,4 +1,4 @@
-import { useMultiplayerState, usePlayersList } from 'playroomkit'
+import { useMultiplayerState, usePlayersList, addBot } from 'playroomkit'
 import GameEngineContext from './GameEngineContext'
 import { GameDirection, SerializedCard } from '../../types/types'
 import { getUnoCards } from '../../utils/getUnoCards'
@@ -57,9 +57,15 @@ const GameEngineProvider: React.FC<GameProviderProps> = ({ children }) => {
     setPlayingDirection,
   ])
 
+  // Initialize the game
   useEffect(() => {
+    const fillPlayers = async () => {
+      await addBot()
+    }
+
+    // make sure we have 4 players
     if (players.length < 4) {
-      throw new Error('Cannot start a game with less than 4 players')
+      fillPlayers()
     }
 
     if (!gameRef.current && players.length === 4) {
@@ -81,7 +87,11 @@ const GameEngineProvider: React.FC<GameProviderProps> = ({ children }) => {
     players,
   }
 
-  console.log('gameState', gameState)
+  console.log(
+    'playerNames',
+    players.map(player => player.getProfile().name),
+  )
+  // console.log('gameState', gameState)
 
   return (
     <GameEngineContext.Provider value={gameState}>
