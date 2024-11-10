@@ -15,10 +15,10 @@ insertCoin({
   },
 }).then(() => {
   createRoot(document.getElementById('root')!).render(
-    // <StrictMode>
-    <GameEngineProvider>
-      <App />
-    </GameEngineProvider>,
-    // </StrictMode>,
+    <StrictMode>
+      <GameEngineProvider>
+        <App />
+      </GameEngineProvider>
+    </StrictMode>,
   )
 })

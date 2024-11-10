@@ -4,21 +4,11 @@ import Card from '../Card/Card'
 import { Vector3 } from 'three'
 import sortCards from '../../utils/sortCards'
 import useGameEngine from '../../providers/GameEngineProvider/useGameEngine'
-import { button, useControls } from 'leva'
 import usePlayerActions from '../../providers/GameEngineProvider/usePlayerActions'
 
 const PlayerHand: React.FC = () => {
   const { cardsOnPile, players, currentPlayer } = useGameEngine()
-  const { draw, pass, play } = usePlayerActions()
-
-  useControls({
-    draw: button(() => draw(), {
-      disabled: currentPlayer?.name !== me().getProfile().name,
-    }),
-    pass: button(() => pass(), {
-      disabled: currentPlayer?.name !== me().getProfile().name,
-    }),
-  })
+  const { play } = usePlayerActions()
 
   const myName = me().getProfile().name
 

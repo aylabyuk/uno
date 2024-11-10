@@ -4,6 +4,7 @@ import { Physics } from '@react-three/rapier'
 import { Experience } from './components/Experience'
 import Shadows from './components/Shadows/Shadows'
 import { Suspense, useEffect } from 'react'
+import Debugger from './components/Debugger/Debugger'
 
 const CanvasWrapper = ({ children }) => {
   useEffect(() => {
@@ -26,14 +27,18 @@ const CanvasWrapper = ({ children }) => {
 
 const App = () => {
   return (
-    <CanvasWrapper>
-      <Shadows />
-      <Suspense>
-        <Physics>
-          <Experience />
-        </Physics>
-      </Suspense>
-    </CanvasWrapper>
+    <>
+      <CanvasWrapper>
+        <Shadows />
+        <Suspense>
+          <Physics>
+            <Experience />
+          </Physics>
+        </Suspense>
+      </CanvasWrapper>
+
+      <Debugger />
+    </>
   )
 }
 
