@@ -1,16 +1,9 @@
 import GameEngineContext from './GameEngineContext'
 
-import { getUnoCards } from '../../utils/CardSerializer/getUnoCards'
-
-import {
-  getUnoPlayer,
-  getUnoPlayers,
-} from '../../utils/PlayerSerializer/getUnoPlayers'
-import useGameHostState from './useGameHostState'
 import { useRef } from 'react'
 import { Game } from 'uno-engine'
-import { GameEngineContextType } from '../../types/types'
 import useHostListener from './useHostListener'
+import useGameHostState from './useGameHostState'
 
 interface GameProviderProps {
   children: React.ReactElement
@@ -20,26 +13,11 @@ const GameEngineProvider: React.FC<GameProviderProps> = ({ children }) => {
   // !Important: gameRef is only available on HOST, do not use on client
   const gameRef = useRef<Game | null>(null)
 
-  const {
-    requestUpdate,
-    currentPlayer,
-    nextPlayer,
-    cardsInDeck,
-    cardsOnPile,
-    unoPlayers,
-    playingDirection,
-  } = useGameHostState(gameRef)
+  const gameState = useGameHostState(gameRef)
 
-  useHostListener(gameRef, requestUpdate)
+  useHostListener(gameRef, gameState?.requestUpdate)
 
-  const gameState: GameEngineContextType = {
-    currentPlayer: currentPlayer && getUnoPlayer(currentPlayer),
-    nextPlayer: nextPlayer && getUnoPlayer(nextPlayer),
-    cardsInDeck: getUnoCards(cardsInDeck),
-    cardsOnPile: getUnoCards(cardsOnPile),
-    players: getUnoPlayers(unoPlayers),
-    playingDirection,
-  }
+  if (!gameState) return null
 
   return (
     <GameEngineContext.Provider value={gameState}>

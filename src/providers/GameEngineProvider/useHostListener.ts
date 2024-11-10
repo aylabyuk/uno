@@ -7,7 +7,7 @@ import usePlayers from './usePlayers'
 
 const useHostListener = (
   gameRef: MutableRefObject<Game | null>,
-  requestUpdate: () => void,
+  requestUpdate?: () => void,
 ) => {
   const isHost = useIsHost()
 
@@ -19,7 +19,14 @@ const useHostListener = (
   const action = currentPlayer?.getState('action') as PlayerActionType
 
   useEffect(() => {
-    if (!isHost || !gameRef.current || !currentPlayer) return
+    if (
+      !isHost ||
+      !gameRef.current ||
+      !currentPlayer ||
+      !requestUpdate ||
+      !action
+    )
+      return
 
     console.log({
       actionType: action.type,
