@@ -1,20 +1,39 @@
 import { Canvas } from '@react-three/fiber'
+import { Physics } from '@react-three/rapier'
+
 import { Experience } from './components/Experience'
 import Shadows from './components/Shadows/Shadows'
-import GameEngineProvider from './providers/GameEngineProvider/GameEngineProvider'
+import { Suspense, useEffect } from 'react'
+
+const CanvasWrapper = ({ children }) => {
+  useEffect(() => {
+    console.log('Canvas mounted')
+    return () => {
+      console.log('Canvas unmounted')
+    }
+  }, [])
+
+  return (
+    <Canvas
+      frameloop="demand"
+      shadows
+      camera={{ position: [0, 43, 35], fov: 30 }}
+    >
+      {children}
+    </Canvas>
+  )
+}
 
 const App = () => {
   return (
-    <>
-      <Canvas shadows camera={{ position: [0, 43, 35], fov: 30 }}>
-        <GameEngineProvider>
-          <>
-            <Shadows />
-            <Experience />
-          </>
-        </GameEngineProvider>
-      </Canvas>
-    </>
+    <CanvasWrapper>
+      <Shadows />
+      <Suspense>
+        <Physics>
+          <Experience />
+        </Physics>
+      </Suspense>
+    </CanvasWrapper>
   )
 }
 

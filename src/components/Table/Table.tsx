@@ -2,6 +2,7 @@ import * as THREE from 'three'
 import { useGLTF } from '@react-three/drei'
 import { GLTF } from 'three-stdlib'
 import { memo } from 'react'
+import { RigidBody } from '@react-three/rapier'
 
 type GLTFResult = GLTF & {
   nodes: {
@@ -20,13 +21,15 @@ const Table = (props: JSX.IntrinsicElements['group']) => {
   const { nodes, materials } = useGLTF('/models/stage.glb') as GLTFResult
 
   return (
-    <group {...props} dispose={null}>
-      <group scale={[357.143, 833.333, 224.972]}>
-        <mesh geometry={nodes.Plane.geometry} material={materials.Bottom} />
-        <mesh geometry={nodes.Plane_1.geometry} material={materials.Side} />
-        <mesh geometry={nodes.Plane_2.geometry} material={materials.Top} />
+    <RigidBody type="fixed">
+      <group {...props} dispose={null}>
+        <group scale={[357.143, 833.333, 224.972]} position={[0, 0, 0]}>
+          <mesh geometry={nodes.Plane.geometry} material={materials.Bottom} />
+          <mesh geometry={nodes.Plane_1.geometry} material={materials.Side} />
+          <mesh geometry={nodes.Plane_2.geometry} material={materials.Top} />
+        </group>
       </group>
-    </group>
+    </RigidBody>
   )
 }
 
