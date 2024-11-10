@@ -39,3 +39,16 @@ export type GameEngineContextType = {
 export type PlayerActionType =
   | { type: 'play'; card: SerializedCard }
   | { type: 'idle' | 'pass' | 'draw' }
+
+export interface SerializedGame {
+  _players: SerializedPlayer[]
+  drawn: boolean
+  drawPile: {
+    shuffle: {
+      cards: SerializedCard[]
+    }
+  }
+  direction: number
+  _discardedCard: SerializedCard
+  _currentPlayer: SerializedPlayer
+}

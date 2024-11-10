@@ -9,12 +9,16 @@ import {
   getUnoPlayers,
 } from '../../utils/PlayerSerializer/getUnoPlayers'
 import { getUnoCard, getUnoCards } from '../../utils/CardSerializer/getUnoCards'
+import { SerializedGame } from '../../types/types'
 
 const useGameHostState = (gameRef: MutableRefObject<Game | null>) => {
   const isHost = useIsHost()
   const players = usePlayers()
 
-  const [unoGame, setUnoGame] = useMultiplayerState<Game | null>('game', null)
+  const [unoGame, setUnoGame] = useMultiplayerState<SerializedGame | null>(
+    'game',
+    null,
+  )
 
   // Update the game (HOST)
   const updateGameState = useCallback(() => {
@@ -25,7 +29,7 @@ const useGameHostState = (gameRef: MutableRefObject<Game | null>) => {
     if (!game) throw new Error('Game not yet initialized')
 
     if (!_.isEqual(game, unoGame)) {
-      setUnoGame(game, true)
+      setUnoGame(game as unknown as SerializedGame, true)
     }
   }, [isHost, gameRef, unoGame, setUnoGame])
 
@@ -62,11 +66,10 @@ const useGameHostState = (gameRef: MutableRefObject<Game | null>) => {
   return {
     requestUpdate: updateGameState,
     currentPlayer: getUnoPlayer(unoGame._currentPlayer),
-    nextPlayer: null,
     cardsInDeck: getUnoCards(unoGame.drawPile.shuffle.cards),
     cardsOnPile: [getUnoCard(unoGame._discardedCard)],
     players: getUnoPlayers(unoGame._players),
-    playingDirection: unoGame?.playingDirection,
+    playingDirection: unoGame?.direction,
   }
 }
 

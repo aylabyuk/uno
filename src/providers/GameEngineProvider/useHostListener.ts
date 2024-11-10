@@ -28,11 +28,6 @@ const useHostListener = (
     )
       return
 
-    console.log({
-      actionType: action.type,
-      player: currentPlayer.getProfile().name,
-    })
-
     try {
       switch (action.type) {
         case 'draw':
@@ -58,7 +53,7 @@ const useHostListener = (
       )
       requestUpdate()
     } catch (error) {
-      console.log('HOST', error)
+      console.error('HOST', error)
     }
   }, [action, currentPlayer, gameRef, isHost, requestUpdate])
 }

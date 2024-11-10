@@ -9,13 +9,15 @@ import usePlayerActions from '../../providers/GameEngineProvider/usePlayerAction
 
 const PlayerHand: React.FC = () => {
   const { cardsOnPile, players, currentPlayer } = useGameEngine()
-  const { draw, pass, play } = usePlayerActions(currentPlayer?.name)
-
-  console.log(currentPlayer?.name)
+  const { draw, pass, play } = usePlayerActions()
 
   useControls({
-    draw: button(() => draw()),
-    pass: button(() => pass()),
+    draw: button(() => draw(), {
+      disabled: currentPlayer?.name !== me().getProfile().name,
+    }),
+    pass: button(() => pass(), {
+      disabled: currentPlayer?.name !== me().getProfile().name,
+    }),
   })
 
   const myName = me().getProfile().name
@@ -27,40 +29,37 @@ const PlayerHand: React.FC = () => {
   const cards = useMemo(() => myPlayer?.hand.sort(sortCards) || [], [myPlayer])
 
   return (
-    <>
-      <group>
-        {cards.map((card, index) => {
-          const offset = 1.5 // Adjust for spacing/overlap between cards
-          const totalWidth = (cards.length - 1) * offset // Total width of the hand
-          const x = index * offset - totalWidth / 2 // Center the hand around x = 0
+    <group>
+      {cards.map((card, index) => {
+        const offset = 1.5 // Adjust for spacing/overlap between cards
+        const totalWidth = (cards.length - 1) * offset // Total width of the hand
+        const x = index * offset - totalWidth / 2 // Center the hand around x = 0
 
-          const shouldShowMatches =
-            card.matches(discardedCard) && isCurrentPlayer
+        const shouldShowMatches = card.matches(discardedCard) && isCurrentPlayer
 
-          // Define position if matches
-          const yPosition = shouldShowMatches ? 2.2 : 2 // Adjust y only for matching card
-          const zPosition = shouldShowMatches
-            ? (index - 32) / 100 + 14
-            : index / 100 + 14
-          const position = new Vector3(x, yPosition, zPosition)
+        // Define position if matches
+        const yPosition = shouldShowMatches ? 2.2 : 2 // Adjust y only for matching card
+        const zPosition = shouldShowMatches
+          ? (index - 32) / 100 + 14
+          : index / 100 + 14
+        const position = new Vector3(x, yPosition, zPosition)
 
-          return (
-            <Card
-              key={card.id}
-              isOnHand
-              cardData={card}
-              position={position} // Centered along the X-axis
-              rotation={[-45, 0, 0]} // Face directly toward the camera
-              onClick={e => {
-                e.stopPropagation()
+        return (
+          <Card
+            key={card.id}
+            isOnHand
+            cardData={card}
+            position={position} // Centered along the X-axis
+            rotation={[-45, 0, 0]} // Face directly toward the camera
+            onClick={e => {
+              e.stopPropagation()
 
-                play(card)
-              }}
-            />
-          )
-        })}
-      </group>
-    </>
+              play(card)
+            }}
+          />
+        )
+      })}
+    </group>
   )
 }
 
