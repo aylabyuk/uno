@@ -1,17 +1,17 @@
 import _ from 'lodash'
 import { addBot, useIsHost, useMultiplayerState } from 'playroomkit'
 import { MutableRefObject, useCallback, useEffect } from 'react'
-import { Game } from 'uno-engine'
 
 import usePlayers from './usePlayers'
 import {
   getUnoPlayer,
   getUnoPlayers,
 } from '../../utils/PlayerSerializer/getUnoPlayers'
-import { getUnoCard, getUnoCards } from '../../utils/CardSerializer/getUnoCards'
+import { getUnoCards } from '../../utils/CardSerializer/getUnoCards'
 import { SerializedGame } from '../../types/types'
+import { UnoGame } from '../../types/UnoGame'
 
-const useGameHostState = (gameRef: MutableRefObject<Game | null>) => {
+const useGameHostState = (gameRef: MutableRefObject<UnoGame | null>) => {
   const isHost = useIsHost()
   const players = usePlayers()
 
@@ -27,6 +27,7 @@ const useGameHostState = (gameRef: MutableRefObject<Game | null>) => {
     const game = gameRef.current
 
     if (!game) throw new Error('Game not yet initialized')
+    game.updateDiscardPile()
 
     if (!_.isEqual(game, unoGame)) {
       setUnoGame(game as unknown as SerializedGame, true)
@@ -48,7 +49,8 @@ const useGameHostState = (gameRef: MutableRefObject<Game | null>) => {
 
     if (!gameRef.current && players.length === 4) {
       const playerNames = players.map(player => player.getProfile().name)
-      const newGame = new Game(playerNames)
+      const newGame = new UnoGame(playerNames)
+      newGame.updateDiscardPile()
 
       console.info('GAME CREATED', { players: playerNames, game: newGame })
       gameRef.current = newGame
@@ -67,7 +69,7 @@ const useGameHostState = (gameRef: MutableRefObject<Game | null>) => {
     requestUpdate: updateGameState,
     currentPlayer: getUnoPlayer(unoGame._currentPlayer),
     cardsInDeck: getUnoCards(unoGame.drawPile.shuffle.cards),
-    cardsOnPile: [getUnoCard(unoGame._discardedCard)],
+    cardsOnPile: getUnoCards(unoGame.discardPile),
     players: getUnoPlayers(unoGame._players),
     playingDirection: unoGame?.direction,
   }

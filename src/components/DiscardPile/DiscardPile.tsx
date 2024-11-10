@@ -11,8 +11,13 @@ const DiscardPile: React.FC = () => {
       position={new Vector3(0, 0.2, 2)}
       rotation={new Euler(-Math.PI / 2, 0, 0)}
     >
-      {cardsOnPile.map(card => (
-        <Card key={card.id} cardData={card} />
+      {cardsOnPile.reverse().map((card, index) => (
+        <Card
+          key={card.id}
+          cardData={card}
+          isOnHand={true}
+          position={new Vector3(0, 0, index * 0.01)} // Stacking cards slightly offset
+        />
       ))}
     </group>
   )

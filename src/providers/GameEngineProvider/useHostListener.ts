@@ -1,12 +1,13 @@
 import { useIsHost } from 'playroomkit'
 import { MutableRefObject, useEffect } from 'react'
-import { Game } from 'uno-engine'
+
 import { PlayerActionType } from '../../types/types'
 import { getUnoCard } from '../../utils/CardSerializer/getUnoCards'
 import usePlayers from './usePlayers'
+import { UnoGame } from '../../types/UnoGame'
 
 const useHostListener = (
-  gameRef: MutableRefObject<Game | null>,
+  gameRef: MutableRefObject<UnoGame | null>,
   requestUpdate?: () => void,
 ) => {
   const isHost = useIsHost()
