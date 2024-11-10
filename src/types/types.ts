@@ -29,7 +29,6 @@ export type UnoPlayer = {
 
 export type GameEngineContextType = {
   currentPlayer: UnoPlayer | null
-  nextPlayer: UnoPlayer | null
   cardsInDeck: Card[]
   cardsOnPile: Card[]
   playingDirection: GameDirection
@@ -48,6 +47,7 @@ export interface SerializedGame {
       cards: SerializedCard[]
     }
   }
+  discardPile: SerializedCard[]
   direction: number
   _discardedCard: SerializedCard
   _currentPlayer: SerializedPlayer
