@@ -19,12 +19,12 @@ const DiscardPile: React.FC = () => {
               key={card.id}
               cardData={card}
               rigidBodyType="dynamic"
-              position={[0, index * 0.008, -1]}
+              position={[0, index * 0.008, 0]}
             />
           ))}
 
       <RigidBody
-        position={[0, 1, -1]}
+        position={[0, 1, 0]}
         rotation={[Math.PI / 2, 0, 0]}
         onCollisionEnter={() => setShowCards(true)}
       >
