@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { useGLTF } from '@react-three/drei'
+import { Box, useGLTF } from '@react-three/drei'
 import { GLTF } from 'three-stdlib'
 import { memo } from 'react'
 import { RigidBody } from '@react-three/rapier'
@@ -29,6 +29,9 @@ const Table = (props: JSX.IntrinsicElements['group']) => {
           <mesh geometry={nodes.Plane_2.geometry} material={materials.Top} />
         </group>
       </group>
+      <Box args={[20, 0.5, 20]} position={[0, 0.001, 0]}>
+        <meshStandardMaterial color="royalblue" opacity={0} transparent />
+      </Box>
     </RigidBody>
   )
 }
