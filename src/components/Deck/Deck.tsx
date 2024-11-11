@@ -1,22 +1,24 @@
 import React from 'react'
-import { Vector3 } from 'three'
+import { Euler, Vector3 } from 'three'
 
 import useGameEngine from '../../providers/GameEngineProvider/useGameEngine'
 import Card from '../Card/Card'
-import { useControls } from 'leva'
 
 const Deck: React.FC = () => {
-  const { x, y, z } = useControls({ x: -5, y: 1.0, z: -6 })
-
   const { cardsInDeck } = useGameEngine()
 
   return (
-    <group position={new Vector3(x, y, z)} rotation={[0, Math.PI / 4, Math.PI]}>
+    <group
+      position={new Vector3(-5, 1, -6)}
+      rotation={new Euler(Math.PI / 2, 0, -0.5)}
+    >
       {cardsInDeck.map((card, index) => (
         <Card
-          rigidBodyType="fixed"
+          rigidBodyType="dynamic"
+          key={card.id}
           cardData={card}
-          position={[0, index * 0.01, 0]}
+          position={[0, 0, index * 0.008]}
+          rotation={new Euler(Math.PI / 2, Math.PI, 0)}
         />
       ))}
     </group>
