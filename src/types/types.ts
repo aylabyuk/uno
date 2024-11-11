@@ -50,5 +50,5 @@ export interface SerializedGame {
   discardPile: SerializedCard[]
   direction: number
   _discardedCard: SerializedCard
-  _currentPlayer: SerializedPlayer
+  _currentPlayer?: SerializedPlayer
 }

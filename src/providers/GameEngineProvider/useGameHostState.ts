@@ -67,7 +67,8 @@ const useGameHostState = (gameRef: MutableRefObject<UnoGame | null>) => {
 
   return {
     requestUpdate: updateGameState,
-    currentPlayer: getUnoPlayer(unoGame._currentPlayer),
+    currentPlayer:
+      unoGame._currentPlayer && getUnoPlayer(unoGame._currentPlayer),
     cardsInDeck: getUnoCards(unoGame.drawPile.shuffle.cards),
     cardsOnPile: getUnoCards(unoGame.discardPile),
     players: getUnoPlayers(unoGame._players),

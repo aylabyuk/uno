@@ -14,7 +14,6 @@
     "@react-three/drei": "^9.115.0",
     "@react-three/fiber": "^8.17.10",
     "@react-three/rapier": "^1.5.0",
-    "framer-motion-3d": "^11.2.0",
     "leva": "^0.9.35",
     "lodash": "^4.17.21",
     "playroomkit": "^0.0.83",

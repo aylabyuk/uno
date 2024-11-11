@@ -2,6 +2,7 @@ import { Card, Game } from 'uno-engine'
 
 export class UnoGame extends Game {
   private discardPile: Card[]
+
   constructor(playerNames: string[], houseRules?: { setup: () => void }[]) {
     super(playerNames, houseRules)
     this.discardPile = []
@@ -28,5 +29,9 @@ export class UnoGame extends Game {
    */
   getDiscardPile(): Card[] {
     return this.discardPile
+  }
+
+  startNewGame(): void {
+    super.newGame()
   }
 }

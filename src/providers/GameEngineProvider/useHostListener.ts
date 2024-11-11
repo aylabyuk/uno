@@ -13,7 +13,7 @@ const useHostListener = (
   const isHost = useIsHost()
 
   const players = usePlayers()
-  const currentPlayerName = gameRef.current?.currentPlayer.name
+  const currentPlayerName = gameRef.current?.currentPlayer?.name || ''
   const currentPlayer = players.find(
     player => player.getProfile().name === currentPlayerName,
   )
