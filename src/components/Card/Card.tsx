@@ -50,7 +50,7 @@ const Card: React.FC<CardProps> = ({
             castShadow
             receiveShadow
             geometry={nodes.Plane.geometry}
-            rotation={[0, 0, 0]}
+            rotation={[0, 0, Math.PI]}
             material={materials.Back}
           />
           <mesh

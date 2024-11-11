@@ -32,14 +32,15 @@ export const Experience = () => {
         maxPolarAngle={Math.PI / 2}
       />
       <Table />
-      <Deck />
+      {/* <Deck /> */}
       {/* <DiscardPile /> */}
 
       <PlayerHand />
-      {/* <OponentHand playerPos={PlayerPosition.Left} player={myOpponents[0]} /> */}
-      {/* <OponentHand playerPos={PlayerPosition.Middle} player={myOpponents[1]} /> */}
-      {/* <OponentHand playerPos={PlayerPosition.Right} player={myOpponents[2]} /> */}
+      <OponentHand playerPos={PlayerPosition.Left} player={myOpponents[0]} />
+      <OponentHand playerPos={PlayerPosition.Middle} player={myOpponents[1]} />
+      <OponentHand playerPos={PlayerPosition.Right} player={myOpponents[2]} />
 
+      <axesHelper scale={50} />
       <Environment preset="forest" blur={2} />
     </>
   )
