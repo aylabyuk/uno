@@ -21,7 +21,7 @@ const Table = (props: JSX.IntrinsicElements['group']) => {
   const { nodes, materials } = useGLTF('/models/stage.glb') as GLTFResult
 
   return (
-    <RigidBody type="fixed">
+    <RigidBody type="fixed" colliders="cuboid">
       <group {...props} dispose={null}>
         <group scale={[357.143, 833.333, 224.972]} position={[0, 0, 0]}>
           <mesh geometry={nodes.Plane.geometry} material={materials.Bottom} />

@@ -13,7 +13,7 @@ const Debugger: React.FC = () => {
   const isCurrentPlayer = currentPlayer?.name === name
 
   return (
-    <section className="absolute flex flex-col gap-3 items-center bottom-2 right-2 rounded-md p-3 bg-white">
+    <section className="absolute flex flex-col gap-3 items-center bottom-32 right-2 rounded-md p-3 bg-white">
       <img src={photo} width={60} height={60} />
       <span className="text-center font-bold">{name}</span>
 

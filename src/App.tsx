@@ -29,9 +29,9 @@ const App = () => {
   return (
     <>
       <CanvasWrapper>
-        <Shadows />
+        {/* <Shadows /> */}
         <Suspense>
-          <Physics>
+          <Physics debug>
             <Experience />
           </Physics>
         </Suspense>

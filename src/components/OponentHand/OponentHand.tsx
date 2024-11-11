@@ -11,17 +11,19 @@ interface OpponentHandProps {
 
 const OponentHand: React.FC<OpponentHandProps> = ({ playerPos, player }) => {
   let groupRotation = new Euler(0, 0, 0)
+  let groupPosition = new Vector3(0, 0, 0)
 
   if (playerPos === PlayerPosition.Left) {
-    groupRotation = new Euler(0, -Math.PI / 2, 0)
+    groupRotation = new Euler(0, Math.PI / 2, 0)
   }
 
   if (playerPos === PlayerPosition.Middle) {
-    groupRotation = new Euler(0, 0, 0)
+    groupRotation = new Euler(0, Math.PI, 0)
+    groupPosition = new Vector3(0, 0, 0)
   }
 
   if (playerPos === PlayerPosition.Right) {
-    groupRotation = new Euler(0, Math.PI / 2, 0)
+    groupRotation = new Euler(0, -Math.PI / 2, 0)
   }
 
   const cards = useMemo(
@@ -30,7 +32,7 @@ const OponentHand: React.FC<OpponentHandProps> = ({ playerPos, player }) => {
   )
 
   return (
-    <group position={new Vector3(0, 0.2, 0)} rotation={groupRotation}>
+    <group position={groupPosition} rotation={groupRotation}>
       {cards.map((card, index) => {
         const offset = 1.5 // Adjust for spacing/overlap between cards
         const totalWidth = (cards.length - 1) * offset // Total width of the hand
@@ -47,9 +49,8 @@ const OponentHand: React.FC<OpponentHandProps> = ({ playerPos, player }) => {
           <Card
             key={card.id}
             cardData={card}
-            position={position}
-            isOnHand
-            rotation={new Euler(Math.PI / -3, Math.PI, 0)}
+            // position={position}
+            rigidBodyType="fixed"
           />
         )
       })}

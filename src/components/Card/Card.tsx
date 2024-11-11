@@ -5,7 +5,7 @@ import { GLTF } from 'three-stdlib'
 
 import { Card as CardData } from 'uno-engine'
 import getCardFilename from '../../utils/getCardFilename'
-import { RigidBody } from '@react-three/rapier'
+import { RigidBody, RigidBodyTypeString } from '@react-three/rapier'
 
 type GLTFResult = GLTF & {
   nodes: {
@@ -22,10 +22,14 @@ type GLTFResult = GLTF & {
 
 interface CardProps extends React.ComponentProps<'group'> {
   cardData: CardData
-  isOnHand?: boolean
+  rigidBodyType?: RigidBodyTypeString
 }
 
-const Card: React.FC<CardProps> = ({ cardData, isOnHand, ...props }) => {
+const Card: React.FC<CardProps> = ({
+  cardData,
+  rigidBodyType = 'fixed',
+  ...props
+}) => {
   const { nodes, materials } = useGLTF('/models/uno-card.glb') as GLTFResult
   const texture = useTexture(`/cards/${getCardFilename(cardData)}.jpg`)
 
@@ -33,7 +37,7 @@ const Card: React.FC<CardProps> = ({ cardData, isOnHand, ...props }) => {
 
   return (
     <RigidBody
-      type={isOnHand ? 'fixed' : 'dynamic'}
+      type={rigidBodyType}
       mass={0.05}
       friction={0.05}
       restitution={0.1}
@@ -41,16 +45,12 @@ const Card: React.FC<CardProps> = ({ cardData, isOnHand, ...props }) => {
       angularDamping={0.3}
     >
       <group {...props} scale={2} dispose={null}>
-        <group
-          position={[0, 0.915, 0]}
-          rotation={[Math.PI / 2, 0, 0]}
-          scale={20}
-        >
+        <group scale={20}>
           <mesh
             castShadow
             receiveShadow
             geometry={nodes.Plane.geometry}
-            rotation={[0, 0, Math.PI]}
+            rotation={[0, 0, 0]}
             material={materials.Back}
           />
           <mesh
