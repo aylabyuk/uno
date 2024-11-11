@@ -8,8 +8,6 @@ import useGameEngine from '../providers/GameEngineProvider/useGameEngine'
 import Deck from './Deck/Deck'
 import { PlayerPosition } from '../types/types'
 import DiscardPile from './DiscardPile/DiscardPile'
-import { Card as UnoCard } from 'uno-engine'
-import Card from './Card/Card'
 
 export const Experience = () => {
   const { players } = useGameEngine()
@@ -32,8 +30,8 @@ export const Experience = () => {
         maxPolarAngle={Math.PI / 2}
       />
       <Table />
-      {/* <Deck /> */}
-      {/* <DiscardPile /> */}
+      <Deck />
+      <DiscardPile />
 
       <PlayerHand />
       <OponentHand playerPos={PlayerPosition.Left} player={myOpponents[0]} />

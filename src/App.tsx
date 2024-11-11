@@ -31,7 +31,7 @@ const App = () => {
       <CanvasWrapper>
         {/* <Shadows /> */}
         <Suspense>
-          <Physics>
+          <Physics debug>
             <Experience />
           </Physics>
         </Suspense>

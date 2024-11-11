@@ -2,20 +2,22 @@ import React from 'react'
 import useGameEngine from '../../providers/GameEngineProvider/useGameEngine'
 import { Vector3 } from 'three'
 import Card from '../Card/Card'
+import { RigidBody } from '@react-three/rapier'
 
 const DiscardPile: React.FC = () => {
   const { cardsOnPile } = useGameEngine()
 
   return (
-    <group position={new Vector3(0, 0.5, 0)}>
+    <RigidBody type="dynamic" position={new Vector3(0, 0.25, 0)}>
       {cardsOnPile.reverse().map((card, index) => (
         <Card
           key={card.id}
           cardData={card}
-          position={new Vector3(0, 0, index * 1)} // Stacking cards slightly offset
+          rigidBodyType="fixed"
+          position={new Vector3(0, index / 100, 0)}
         />
       ))}
-    </group>
+    </RigidBody>
   )
 }
 

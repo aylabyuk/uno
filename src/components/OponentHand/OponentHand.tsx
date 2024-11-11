@@ -3,7 +3,6 @@ import Card from '../Card/Card'
 import { Euler, Vector3 } from 'three'
 import { PlayerPosition, UnoPlayer } from '../../types/types'
 import sortCards from '../../utils/sortCards'
-import { useControls } from 'leva'
 
 interface OpponentHandProps {
   playerPos: PlayerPosition
