@@ -8,27 +8,32 @@ import useGameEngine from '../providers/GameEngineProvider/useGameEngine'
 import Deck from './Deck/Deck'
 import { PlayerPosition } from '../types/types'
 import DiscardPile from './DiscardPile/DiscardPile'
+import { useMemo } from 'react'
 
 export const Experience = () => {
   const { players } = useGameEngine()
 
   const myPlayer = me()
 
-  if (!players) return
+  const myOpponents = useMemo(
+    () =>
+      players.filter(player => player.name !== myPlayer.getProfile().name) ||
+      [],
+    [myPlayer, players],
+  )
 
-  const myOpponents =
-    players.filter(player => player.name !== myPlayer.getProfile().name) || []
+  if (!players.length) return
 
   return (
     <>
       <ambientLight intensity={0.5} />
       <directionalLight position={[-10, 10, 0]} intensity={0.4} />
-      <OrbitControls
+      {/* <OrbitControls
         enablePan
         makeDefault
         minPolarAngle={0}
         maxPolarAngle={Math.PI / 2}
-      />
+      /> */}
       <Table />
       <Deck />
       <DiscardPile />

@@ -31,7 +31,7 @@ const App = () => {
       <CanvasWrapper>
         {/* <Shadows /> */}
         <Suspense fallback={<Box />}>
-          <Physics debug colliders="cuboid">
+          <Physics>
             <Experience />
           </Physics>
         </Suspense>

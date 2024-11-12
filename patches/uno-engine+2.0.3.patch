@@ -17,7 +17,7 @@ index 75b5fd4..b33375b 100644
      /**
       * Index of the card color (from 0 to 3).
 diff --git a/node_modules/uno-engine/dist/uno-engine.esm.js b/node_modules/uno-engine/dist/uno-engine.esm.js
-index 5f88b19..602aba7 100644
+index 5f88b19..f1c56b3 100644
 --- a/node_modules/uno-engine/dist/uno-engine.esm.js
 +++ b/node_modules/uno-engine/dist/uno-engine.esm.js
 @@ -73,14 +73,30 @@ function isValidValue(value) {
@@ -52,7 +52,7 @@ index 5f88b19..602aba7 100644
      get value() {
          return this._value;
      }
-@@ -475,10 +491,10 @@ class Game extends CancelableEventEmitter {
+@@ -475,12 +491,19 @@ class Game extends CancelableEventEmitter {
          this.yellers = {};
          this._players = this.fixPlayers(playerNames);
          houseRules.forEach((rule) => rule.setup(this));
@@ -63,5 +63,15 @@ index 5f88b19..602aba7 100644
      newGame() { 
 -        this.drawPile = new Deck();
          this.direction = GameDirection.CLOCKWISE;
-         this._players.forEach((p) => (p.hand = this.drawPile.draw(CARDS_PER_PLAYER)));
+-        this._players.forEach((p) => (p.hand = this.drawPile.draw(CARDS_PER_PLAYER)));
++        // distribute one card to each player per round until all players have the required number of cards in their hand
++        for (let i = 0; i < CARDS_PER_PLAYER; i++) {
++            this._players.forEach((p) => {
++                if (p.hand.length < CARDS_PER_PLAYER) {
++                    p.hand.push(this.drawPile.draw(1)[0]); // Draw a single card and add it to the player's hand
++                }
++            });
++        }
          // do not start with special cards (REVERSE, DRAW, etc)
+         do {
+             this._discardedCard = this.drawPile.draw()[0];

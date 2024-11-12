@@ -6,6 +6,7 @@ import { GLTF } from 'three-stdlib'
 import { Card as CardData } from 'uno-engine'
 import getCardFilename from '../../utils/getCardFilename'
 import { RigidBody, RigidBodyTypeString } from '@react-three/rapier'
+import { useFrame } from '@react-three/fiber'
 
 type GLTFResult = GLTF & {
   nodes: {
