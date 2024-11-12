@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import React, { useState } from 'react'
+import React from 'react'
 import { useGLTF, useTexture } from '@react-three/drei'
 import { GLTF } from 'three-stdlib'
 

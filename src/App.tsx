@@ -2,9 +2,9 @@ import { Canvas } from '@react-three/fiber'
 import { Physics } from '@react-three/rapier'
 
 import { Experience } from './components/Experience'
-import Shadows from './components/Shadows/Shadows'
 import { Suspense, useEffect } from 'react'
-import Debugger from './components/Debugger/Debugger'
+import PlayerView from './components/PlayerView/PlayerView'
+import { Box } from '@react-three/drei'
 
 const CanvasWrapper = ({ children }) => {
   useEffect(() => {
@@ -30,14 +30,14 @@ const App = () => {
     <>
       <CanvasWrapper>
         {/* <Shadows /> */}
-        <Suspense>
+        <Suspense fallback={<Box />}>
           <Physics debug colliders="cuboid">
             <Experience />
           </Physics>
         </Suspense>
       </CanvasWrapper>
 
-      <Debugger />
+      <PlayerView />
     </>
   )
 }

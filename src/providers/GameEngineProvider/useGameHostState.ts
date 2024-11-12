@@ -59,6 +59,13 @@ const useGameHostState = (gameRef: MutableRefObject<UnoGame | null>) => {
     }
   }, [gameRef, isHost, players, updateGameState])
 
+  const startGame = useCallback(() => {
+    if (!unoGame || !isHost) return
+
+    gameRef.current?.startNewGame()
+    updateGameState()
+  }, [gameRef, isHost, unoGame, updateGameState])
+
   if (!unoGame) {
     return null
   }
@@ -73,6 +80,7 @@ const useGameHostState = (gameRef: MutableRefObject<UnoGame | null>) => {
     cardsOnPile: getUnoCards(unoGame.discardPile),
     players: getUnoPlayers(unoGame._players),
     playingDirection: unoGame?.direction,
+    startGame,
   }
 }
 

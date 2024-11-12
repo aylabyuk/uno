@@ -1,12 +1,13 @@
 import React from 'react'
 import useGameEngine from '../../providers/GameEngineProvider/useGameEngine'
-import { me } from 'playroomkit'
+import { me, useIsHost } from 'playroomkit'
 import usePlayerActions from '../../providers/GameEngineProvider/usePlayerActions'
 
-const Debugger: React.FC = () => {
+const PlayerView: React.FC = () => {
+  const isHost = useIsHost()
   const { draw, pass } = usePlayerActions()
   const myPlayer = me()
-  const { currentPlayer } = useGameEngine()
+  const { currentPlayer, startGame } = useGameEngine()
 
   const { name, photo } = myPlayer.getProfile()
 
@@ -33,8 +34,17 @@ const Debugger: React.FC = () => {
           Pass
         </button>
       </div>
+
+      {isHost && (
+        <button
+          onClick={startGame}
+          className="bg-blue-500 py-3 px-6 text-white rounded-full disabled:bg-gray-300 hover:bg-blue-700"
+        >
+          Start New Game
+        </button>
+      )}
     </section>
   )
 }
 
-export default Debugger
+export default PlayerView
