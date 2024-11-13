@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import React, { useEffect, useRef } from 'react'
+import React, { useRef } from 'react'
 import { useGLTF, useTexture } from '@react-three/drei'
 import { GLTF } from 'three-stdlib'
 import { animated, useSpring } from '@react-spring/three'
@@ -7,6 +7,7 @@ import { animated, useSpring } from '@react-spring/three'
 import { Card as CardData } from 'uno-engine'
 import getCardFilename from '../../utils/getCardFilename'
 import useCardRegistry from '../../providers/CardRegistryProvider/useCardRegistry'
+import { useFrame } from '@react-three/fiber'
 
 type GLTFResult = GLTF & {
   nodes: {
@@ -25,6 +26,16 @@ interface CardProps extends React.ComponentProps<'group'> {
   cardData: CardData
 }
 
+const getWorldRotation = (source: THREE.Group) => {
+  const quaternion = new THREE.Quaternion()
+  source.getWorldQuaternion(quaternion)
+
+  const rotation = new THREE.Euler()
+  rotation.setFromQuaternion(quaternion)
+
+  return rotation
+}
+
 const Card: React.FC<CardProps> = ({
   cardData,
   rotation: initialRot,
@@ -39,8 +50,6 @@ const Card: React.FC<CardProps> = ({
 
   texture.flipY = false
 
-  const placeHolder = registry[cardData.id]
-
   const initialPosition = cardRef.current?.getWorldPosition(new THREE.Vector3())
   const initialRotation = cardRef.current?.getWorldQuaternion(
     new THREE.Quaternion(),
@@ -51,20 +60,21 @@ const Card: React.FC<CardProps> = ({
     rotation: initialRotation || initialRot,
   }))
 
-  useEffect(() => {
+  useFrame(() => {
+    const placeHolder = registry[cardData.id]
+
     if (placeHolder) {
       const targetPosition = placeHolder
         .getWorldPosition(new THREE.Vector3())
         .toArray()
-      const targetRotation = placeHolder
-        .getWorldQuaternion(new THREE.Quaternion())
-        .toArray()
+      const targetRotation = getWorldRotation(placeHolder)
+
       api.start({
         position: targetPosition,
         rotation: targetRotation,
       })
     }
-  }, [placeHolder, api])
+  })
 
   return (
     <animated.group
@@ -72,6 +82,7 @@ const Card: React.FC<CardProps> = ({
       position={position}
       rotation={rotation}
       scale={2}
+      {...props}
       dispose={null}
     >
       <group scale={20}>

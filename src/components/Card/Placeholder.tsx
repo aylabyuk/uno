@@ -9,7 +9,7 @@ interface PlaceholderProps extends React.ComponentProps<'group'> {
 }
 
 const Placeholder: React.FC<PlaceholderProps> = ({ cardData, ...props }) => {
-  const { registry, addToRegistry, removeFromRegistry } = useCardRegistry()
+  const { addToRegistry, removeFromRegistry } = useCardRegistry()
 
   const ref = useRef<Group>(null)
 
@@ -25,8 +25,8 @@ const Placeholder: React.FC<PlaceholderProps> = ({ cardData, ...props }) => {
 
   return (
     <group ref={ref} {...props} scale={2} dispose={null}>
-      <Box args={[0.1, 0.1, 0.1]}>
-        <meshStandardMaterial color="royalblue" opacity={1} transparent />
+      <Box args={[1, 0.25, 2]}>
+        <meshStandardMaterial color="royalblue" opacity={0.02} transparent />
       </Box>
     </group>
   )
