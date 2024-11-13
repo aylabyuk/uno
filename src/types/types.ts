@@ -1,3 +1,4 @@
+import { Group } from 'three'
 import { Card } from 'uno-engine'
 
 export enum PlayerPosition {
@@ -28,12 +29,22 @@ export type UnoPlayer = {
 }
 
 export type GameEngineContextType = {
-  currentPlayer: UnoPlayer | null
+  currentPlayer?: UnoPlayer | null
   cardsInDeck: Card[]
   cardsOnPile: Card[]
   playingDirection: GameDirection
   players: UnoPlayer[]
   startGame: () => void
+}
+
+export type CardRegistry = {
+  [cardId: string]: Group
+}
+
+export type CardRegistryContextType = {
+  registry: CardRegistry
+  addToRegistry: (id: string, card: Group) => void
+  removeFromRegistry: (id: string) => void
 }
 
 export type PlayerActionType =

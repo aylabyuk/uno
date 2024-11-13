@@ -9,6 +9,7 @@ import Deck from './Deck/Deck'
 import { PlayerPosition } from '../types/types'
 import DiscardPile from './DiscardPile/DiscardPile'
 import { useMemo } from 'react'
+import AllCards from './Card/AllCards'
 
 export const Experience = () => {
   const { players } = useGameEngine()
@@ -28,14 +29,18 @@ export const Experience = () => {
     <>
       <ambientLight intensity={0.5} />
       <directionalLight position={[-10, 10, 0]} intensity={0.4} />
-      {/* <OrbitControls
+      <OrbitControls
         enablePan
         makeDefault
         minPolarAngle={0}
         maxPolarAngle={Math.PI / 2}
-      /> */}
+      />
       <Table />
+
+      <AllCards />
+
       <Deck />
+
       <DiscardPile />
 
       <PlayerHand />

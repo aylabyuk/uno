@@ -6,6 +6,7 @@ import { insertCoin } from 'playroomkit'
 import { NUM_OF_PLAYERS_REQUIRED } from './constants/constants'
 import GameBot from './bots/gameBot'
 import GameEngineProvider from './providers/GameEngineProvider/GameEngineProvider'
+import CardRegistryProvider from './providers/CardRegistryProvider/CardRegistryProvider'
 
 insertCoin({
   maxPlayersPerRoom: NUM_OF_PLAYERS_REQUIRED,
@@ -17,7 +18,9 @@ insertCoin({
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
       <GameEngineProvider>
-        <App />
+        <CardRegistryProvider>
+          <App />
+        </CardRegistryProvider>
       </GameEngineProvider>
     </StrictMode>,
   )
