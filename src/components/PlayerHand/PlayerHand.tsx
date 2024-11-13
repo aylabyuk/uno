@@ -20,48 +20,50 @@ const PlayerHand: React.FC = () => {
     [myPlayer],
   )
 
-  const visibleCardInitial = useGradualReveal(myPlayer?.hand.length || 0, 500)
+  const visibleCardInitial = useGradualReveal(myPlayer?.hand.length || 0, 2)
   const visibleCardFinal = useGradualReveal(myPlayer?.hand.length || 0, 100)
 
+  if (visibleCardInitial < 7) {
+    return (
+      <group position={[0, 14.2, 10.2]}>
+        {myPlayer?.hand
+          .slice(0, visibleCardInitial)
+          .map((card, index) => (
+            <Placeholder
+              key={card.id}
+              cardData={card}
+              position={[0, -index * 0.1, 0]}
+              rotation={[0.71, 0, 0]}
+            />
+          ))}
+      </group>
+    )
+  }
+
   return (
-    <group position={[0, 14.2, 10.2]}>
-      {myPlayer?.hand
-        .slice(0, visibleCardInitial)
-        .map((card, index) => (
+    <group position={[0, 3, 11]}>
+      {sortedCards.slice(0, visibleCardFinal).map((card, index) => {
+        const offset = 1.5 // Adjust for spacing/overlap between cards
+        const totalWidth = (sortedCards.length - 1) * offset // Total width of the hand
+        const x = index * offset - totalWidth / 2 // Center the hand around x = 0
+
+        const isMatched = card.matches(discardedCard) && isCurrentPlayer
+
+        return (
           <Placeholder
             key={card.id}
             cardData={card}
-            position={[0, -index * 0.1, 0]}
-            rotation={[0.71, 0, 0]}
+            position={[x, index / 100, isMatched ? -1 : 0]} // Centered along the X-axis
+            rotation={[Math.PI / 4, 0, 0]}
+            onClick={e => {
+              e.stopPropagation()
+              play(card)
+            }}
           />
-        ))}
+        )
+      })}
     </group>
   )
-
-  // return (
-  //   <group position={[0, 3, 11]}>
-  //     {sortedCards.slice(0, visibleCardFinal).map((card, index) => {
-  //       const offset = 1.5 // Adjust for spacing/overlap between cards
-  //       const totalWidth = (sortedCards.length - 1) * offset // Total width of the hand
-  //       const x = index * offset - totalWidth / 2 // Center the hand around x = 0
-
-  //       const isMatched = card.matches(discardedCard) && isCurrentPlayer
-
-  //       return (
-  //         <Placeholder
-  //           key={card.id}
-  //           cardData={card}
-  //           position={[x, index / 100, isMatched ? -1 : 0]} // Centered along the X-axis
-  //           rotation={[Math.PI / 4, 0, 0]}
-  //           onClick={e => {
-  //             e.stopPropagation()
-  //             play(card)
-  //           }}
-  //         />
-  //       )
-  //     })}
-  //   </group>
-  // )
 }
 
 export default PlayerHand

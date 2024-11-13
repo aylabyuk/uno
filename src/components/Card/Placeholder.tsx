@@ -26,7 +26,7 @@ const Placeholder: React.FC<PlaceholderProps> = ({ cardData, ...props }) => {
   return (
     <group ref={ref} {...props} scale={2} dispose={null}>
       <Box args={[1, 0.25, 2]}>
-        <meshStandardMaterial color="royalblue" opacity={0.02} transparent />
+        <meshStandardMaterial color="royalblue" opacity={0} transparent />
       </Box>
     </group>
   )

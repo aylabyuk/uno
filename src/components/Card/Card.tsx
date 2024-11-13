@@ -36,12 +36,7 @@ const getWorldRotation = (source: THREE.Group) => {
   return rotation
 }
 
-const Card: React.FC<CardProps> = ({
-  cardData,
-  rotation: initialRot,
-  position: initialPos,
-  ...props
-}) => {
+const Card: React.FC<CardProps> = ({ cardData, ...props }) => {
   const { registry } = useCardRegistry()
   const cardRef = useRef<THREE.Group>(null)
 
@@ -56,8 +51,8 @@ const Card: React.FC<CardProps> = ({
   )
 
   const [{ position, rotation }, api] = useSpring(() => ({
-    position: initialPosition || initialPos,
-    rotation: initialRotation || initialRot,
+    position: initialPosition,
+    rotation: initialRotation,
   }))
 
   useFrame(() => {
@@ -81,7 +76,7 @@ const Card: React.FC<CardProps> = ({
       ref={cardRef}
       position={position}
       rotation={rotation}
-      scale={2}
+      scale={registry[cardData.id] ? 2 : 0}
       {...props}
       dispose={null}
     >

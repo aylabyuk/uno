@@ -8,11 +8,7 @@ const AllCards: React.FC = () => {
   const { cardsInDeck } = useGameEngine()
   const [allCards] = useState<UnoCard[]>(cardsInDeck)
 
-  return allCards.map(card => (
-    <group key={`card_${card.id}`} position={[0, 0.29, 0]}>
-      <Card cardData={card} position={[0, 2, 2]} rotation={[Math.PI, 0, 0]} />
-    </group>
-  ))
+  return allCards.map(card => <Card key={card.id} cardData={card} />)
 }
 
 export default AllCards
