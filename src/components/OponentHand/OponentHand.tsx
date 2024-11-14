@@ -1,11 +1,11 @@
 import React, { useMemo, useRef } from 'react'
-import Card from '../Card/Card'
 import { Euler, Vector3 } from 'three'
 import { PlayerPosition, UnoPlayer } from '../../types/types'
 import sortCards from '../../utils/sortCards'
 import Placeholder from '../Card/Placeholder'
-import { useControls } from 'leva'
+
 import { useFrame } from '@react-three/fiber'
+import usePositioningControls from '../../hooks/usePositioningControls'
 
 interface OpponentHandProps {
   playerPos: PlayerPosition
@@ -15,13 +15,7 @@ interface OpponentHandProps {
 const OponentHand: React.FC<OpponentHandProps> = ({ playerPos, player }) => {
   const groupRef = useRef()
 
-  const options = {
-    x: { value: 0, min: 0, max: Math.PI * 2, step: 0.01 },
-    y: { value: 0, min: 0, max: Math.PI * 2, step: 0.01 },
-    z: { value: 0, min: 0, max: Math.PI * 2, step: 0.01 },
-  }
-
-  const a = useControls('rotation', options)
+  const a = usePositioningControls('opponent')
 
   let groupRotation = new Euler(0, 0, 0)
   let groupPosition = new Vector3(0, 0, 0)
