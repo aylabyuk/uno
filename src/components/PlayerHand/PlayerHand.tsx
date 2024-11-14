@@ -5,8 +5,12 @@ import useGameEngine from '../../providers/GameEngineProvider/useGameEngine'
 import usePlayerActions from '../../providers/GameEngineProvider/usePlayerActions'
 import Placeholder from '../Card/Placeholder'
 import useGradualReveal from '../../hooks/useGradualReveal'
+import usePositioningControls from '../../hooks/usePositioningControls'
 
 const PlayerHand: React.FC = () => {
+  const p = usePositioningControls('playerhand')
+
+  const [isReady, setIsReady] = useState(false)
   const { cardsOnPile, players, currentPlayer } = useGameEngine()
   const { play } = usePlayerActions()
 
@@ -21,11 +25,20 @@ const PlayerHand: React.FC = () => {
   )
 
   const visibleCardInitial = useGradualReveal(myPlayer?.hand.length || 0, 2)
-  const visibleCardFinal = useGradualReveal(myPlayer?.hand.length || 0, 100)
 
-  if (visibleCardInitial < 7) {
+  useEffect(() => {
+    if (isReady) return
+
+    if (myPlayer?.hand.length || 0 >= 7) {
+      setTimeout(() => {
+        setIsReady(true)
+      }, 1000)
+    }
+  }, [isReady, myPlayer?.hand])
+
+  if (!isReady) {
     return (
-      <group position={[0, 14.2, 10.2]}>
+      <group position={[0, 3, 8]}>
         {myPlayer?.hand
           .slice(0, visibleCardInitial)
           .map((card, index) => (
@@ -42,7 +55,7 @@ const PlayerHand: React.FC = () => {
 
   return (
     <group position={[0, 3, 11]}>
-      {sortedCards.slice(0, visibleCardFinal).map((card, index) => {
+      {sortedCards.map((card, index) => {
         const offset = 1.5 // Adjust for spacing/overlap between cards
         const totalWidth = (sortedCards.length - 1) * offset // Total width of the hand
         const x = index * offset - totalWidth / 2 // Center the hand around x = 0
@@ -53,7 +66,11 @@ const PlayerHand: React.FC = () => {
           <Placeholder
             key={card.id}
             cardData={card}
-            position={[x, index / 100, isMatched ? -1 : 0]} // Centered along the X-axis
+            position={[
+              x,
+              index / 100 + (isMatched ? 0.94 : 0),
+              isMatched ? -0.9 : 0,
+            ]} // Centered along the X-axis
             rotation={[Math.PI / 4, 0, 0]}
             onClick={e => {
               e.stopPropagation()
