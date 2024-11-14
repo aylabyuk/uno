@@ -68,10 +68,10 @@ const PlayerHand: React.FC = () => {
             cardData={card}
             position={[
               x,
-              index / 100 + (isMatched ? 0.94 : 0),
-              isMatched ? -0.9 : 0,
+              index / 100 + (isMatched ? 1.094 : 0),
+              isMatched ? -1.1 : 0,
             ]} // Centered along the X-axis
-            rotation={[Math.PI / 4, 0, 0]}
+            rotation={[Math.PI / 4.1, 0, 0]}
             onClick={e => {
               e.stopPropagation()
               play(card)

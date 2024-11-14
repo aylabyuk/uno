@@ -70,8 +70,6 @@ const useGameHostState = (gameRef: MutableRefObject<UnoGame | null>) => {
     return null
   }
 
-  console.log({ unoGame })
-
   return {
     requestUpdate: updateGameState,
     currentPlayer:

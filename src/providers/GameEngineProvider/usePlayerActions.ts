@@ -17,7 +17,7 @@ const usePlayerActions = (playerName?: string) => {
       {
         type: 'draw',
       },
-      true,
+      false,
     )
   }
 
@@ -27,7 +27,7 @@ const usePlayerActions = (playerName?: string) => {
         type: 'play',
         card: serializedCard(card),
       },
-      true,
+      false,
     )
   }
 
@@ -36,7 +36,7 @@ const usePlayerActions = (playerName?: string) => {
       {
         type: 'pass',
       },
-      true,
+      false,
     )
   }
 

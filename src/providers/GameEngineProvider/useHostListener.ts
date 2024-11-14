@@ -32,6 +32,7 @@ const useHostListener = (
     try {
       switch (action.type) {
         case 'draw':
+          console.log('host listener draw')
           gameRef.current.draw()
           break
         case 'play':
@@ -52,6 +53,7 @@ const useHostListener = (
         },
         true,
       )
+
       requestUpdate()
     } catch (error) {
       console.error('HOST', error)
