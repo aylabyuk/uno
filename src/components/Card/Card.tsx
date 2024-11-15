@@ -26,16 +26,6 @@ interface CardProps extends React.ComponentProps<'group'> {
   cardData: CardData
 }
 
-const getWorldRotation = (source: THREE.Group) => {
-  const quaternion = new THREE.Quaternion()
-  source.getWorldQuaternion(quaternion)
-
-  const rotation = new THREE.Euler()
-  rotation.setFromQuaternion(quaternion)
-
-  return rotation
-}
-
 const Card: React.FC<CardProps> = ({ cardData, ...props }) => {
   const { registry } = useCardRegistry()
   const cardRef = useRef<THREE.Group>(null)
@@ -45,14 +35,16 @@ const Card: React.FC<CardProps> = ({ cardData, ...props }) => {
 
   texture.flipY = false
 
+  // Initialize position and rotation in Euler format
   const initialPosition = cardRef.current?.getWorldPosition(new THREE.Vector3())
-  const initialRotation = cardRef.current?.getWorldQuaternion(
-    new THREE.Quaternion(),
-  )
+  const initialRotation = new THREE.Euler()
+  cardRef.current
+    ?.getWorldQuaternion(new THREE.Quaternion())
+    .copy(initialRotation)
 
   const [{ position, rotation }, api] = useSpring(() => ({
-    position: initialPosition,
-    rotation: initialRotation,
+    position: initialPosition?.toArray(),
+    rotation: [initialRotation.x, initialRotation.y, initialRotation.z],
   }))
 
   useFrame(() => {
@@ -62,7 +54,20 @@ const Card: React.FC<CardProps> = ({ cardData, ...props }) => {
       const targetPosition = placeHolder
         .getWorldPosition(new THREE.Vector3())
         .toArray()
-      const targetRotation = getWorldRotation(placeHolder)
+
+      // Convert target quaternion to Euler angles
+      const targetQuaternion = placeHolder.getWorldQuaternion(
+        new THREE.Quaternion(),
+      )
+      const targetEulerRotation = new THREE.Euler().setFromQuaternion(
+        targetQuaternion,
+        'XYZ',
+      )
+      const targetRotation = [
+        targetEulerRotation.x,
+        targetEulerRotation.y,
+        targetEulerRotation.z,
+      ]
 
       api.start({
         position: targetPosition,
