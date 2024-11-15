@@ -19,7 +19,7 @@ const PlayerHand: React.FC<PlayerHandProps> = ({
   isCurrentPlayer,
   discardedCard,
 }) => {
-  const [isReady, setIsReady] = useState(isOpponent)
+  const [isReady, setIsReady] = useState(false)
   const { play } = usePlayerActions()
 
   const prevHandRef = useRef(sortedCards)

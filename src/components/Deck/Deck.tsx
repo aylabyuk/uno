@@ -14,7 +14,7 @@ const Deck: React.FC = () => {
           key={card.id}
           cardData={card}
           position={[0, index * 0.008, 0]}
-          rotation={[Math.PI, Math.PI, 0]}
+          rotation={[Math.PI, 2.26, 0]}
         />
       ))}
     </group>
