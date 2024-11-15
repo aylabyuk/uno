@@ -74,6 +74,7 @@ const Card: React.FC<CardProps> = ({ cardData, ...props }) => {
   return (
     <animated.group
       ref={cardRef}
+      name={`card_${cardData.id}`}
       position={position}
       rotation={rotation}
       scale={registry[cardData.id] ? 2 : 0}

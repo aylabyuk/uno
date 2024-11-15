@@ -5,6 +5,7 @@ import useGameEngine from '../../providers/GameEngineProvider/useGameEngine'
 import usePlayerActions from '../../providers/GameEngineProvider/usePlayerActions'
 import Placeholder from '../Card/Placeholder'
 import useGradualReveal from '../../hooks/useGradualReveal'
+import { useFrame, useThree } from '@react-three/fiber'
 
 const PlayerHand: React.FC = () => {
   const { cardsOnPile, players, currentPlayer } = useGameEngine()
@@ -73,6 +74,22 @@ const PlayerHand: React.FC = () => {
     }
   }, [sortedCards])
 
+  const get = useThree(state => state.get)
+
+  // check if last card is done animating to correct position
+  // if yes we set isReady to true
+  useFrame(() => {
+    if (!sortedCards.length && !isReady) return
+
+    const lastCard = get().scene.children.find(
+      child => child.name === `card_${sortedCards[sortedCards.length - 1].id}`,
+    )
+
+    if (lastCard && lastCard?.position.x >= 9) {
+      setIsReady(true)
+    }
+  })
+
   return (
     <group position={[0, 3, 11]} rotation={[0, 0, 0]}>
       {sortedCards
@@ -86,7 +103,8 @@ const PlayerHand: React.FC = () => {
             totalWidth / 2 +
             (temporaryOffsets[index] || 0)
 
-          const isMatched = card.matches(discardedCard) && isCurrentPlayer
+          const isMatched =
+            isReady && card.matches(discardedCard) && isCurrentPlayer
 
           return (
             <Placeholder
