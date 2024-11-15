@@ -1,16 +1,11 @@
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useState, useRef } from 'react'
 import { me } from 'playroomkit'
 import sortCards from '../../utils/sortCards'
 import useGameEngine from '../../providers/GameEngineProvider/useGameEngine'
 import usePlayerActions from '../../providers/GameEngineProvider/usePlayerActions'
 import Placeholder from '../Card/Placeholder'
-import useGradualReveal from '../../hooks/useGradualReveal'
-import usePositioningControls from '../../hooks/usePositioningControls'
 
 const PlayerHand: React.FC = () => {
-  const p = usePositioningControls('playerhand')
-
-  const [isReady, setIsReady] = useState(false)
   const { cardsOnPile, players, currentPlayer } = useGameEngine()
   const { play } = usePlayerActions()
 
@@ -23,42 +18,64 @@ const PlayerHand: React.FC = () => {
     () => [...(myPlayer?.hand || [])].sort(sortCards),
     [myPlayer],
   )
+  const prevHandRef = useRef(sortedCards)
 
-  const visibleCardInitial = useGradualReveal(myPlayer?.hand.length || 0, 2)
+  const [temporaryOffsets, setTemporaryOffsets] = useState<number[]>([])
+  const [temporaryRotations, setTemporaryRotations] = useState<number[]>([])
 
   useEffect(() => {
-    if (isReady) return
+    if (sortedCards.length > prevHandRef.current.length) {
+      const newCardIndex = sortedCards.findIndex(card =>
+        prevHandRef.current.every(prevCard => prevCard.id !== card.id),
+      )
 
-    if (myPlayer?.hand.length || 0 >= 7) {
-      setTimeout(() => {
-        setIsReady(true)
-      }, 1000)
+      if (newCardIndex !== -1) {
+        const falloff = 0
+        const maxOffset = 2.5
+        const maxRotation = 0.15 // Maximum rotation for immediate neighbors
+
+        // Calculate offsets and rotations for all cards based on distance from the new card
+        const newOffsets = sortedCards.map((_, index) => {
+          const distance = Math.abs(index - newCardIndex)
+          if (distance === 0) return 0
+          return (
+            maxOffset *
+            Math.exp(-distance * falloff) *
+            (index < newCardIndex ? -1 : 1)
+          )
+        })
+
+        const newRotations = sortedCards.map((_, index) => {
+          const distance = Math.abs(index - newCardIndex)
+          return (
+            maxRotation *
+            Math.exp(-distance * falloff) *
+            (index < newCardIndex ? -1 : 1)
+          )
+        })
+
+        setTemporaryOffsets(newOffsets)
+        setTemporaryRotations(newRotations)
+
+        const timeoutId = setTimeout(() => {
+          setTemporaryOffsets([])
+          setTemporaryRotations([])
+          prevHandRef.current = sortedCards
+        }, 500)
+        return () => clearTimeout(timeoutId)
+      }
+    } else {
+      prevHandRef.current = sortedCards
     }
-  }, [isReady, myPlayer?.hand])
-
-  if (!isReady) {
-    return (
-      <group position={[0, 3, 8]}>
-        {myPlayer?.hand
-          .slice(0, visibleCardInitial)
-          .map((card, index) => (
-            <Placeholder
-              key={card.id}
-              cardData={card}
-              position={[0, -index * 0.1, 0]}
-              rotation={[0.71, 0, 0]}
-            />
-          ))}
-      </group>
-    )
-  }
+  }, [sortedCards])
 
   return (
-    <group position={[0, 3, 11]}>
+    <group position={[0, 3, 11]} rotation={[0, 0, 0]}>
       {sortedCards.map((card, index) => {
-        const offset = 1.5 // Adjust for spacing/overlap between cards
-        const totalWidth = (sortedCards.length - 1) * offset // Total width of the hand
-        const x = index * offset - totalWidth / 2 // Center the hand around x = 0
+        const baseSpacing = 1.5
+        const totalWidth = (sortedCards.length - 1) * baseSpacing
+        const x =
+          index * baseSpacing - totalWidth / 2 + (temporaryOffsets[index] || 0)
 
         const isMatched = card.matches(discardedCard) && isCurrentPlayer
 
@@ -68,10 +85,14 @@ const PlayerHand: React.FC = () => {
             cardData={card}
             position={[
               x,
-              index / 100 + (isMatched ? 1.094 : 0),
-              isMatched ? -1.1 : 0,
-            ]} // Centered along the X-axis
-            rotation={[Math.PI / 4.1, 0, 0]}
+              index / 100 + (isMatched ? 0.5 : 0),
+              isMatched ? -0.52 : 0,
+            ]}
+            rotation={[
+              Math.PI / 4.1,
+              0,
+              temporaryRotations[index] || 0, // Apply z-axis rotation
+            ]}
             onClick={e => {
               e.stopPropagation()
               play(card)
