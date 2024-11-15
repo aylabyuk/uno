@@ -52,11 +52,7 @@ const PlayerHand: React.FC = () => {
 
         const newRotations = sortedCards.map((_, index) => {
           const distance = Math.abs(index - newCardIndex)
-          return (
-            maxRotation *
-            Math.exp(-distance * falloff) *
-            (index < newCardIndex ? -1 : 1)
-          )
+          return maxRotation * Math.exp(-distance * falloff) * -1
         })
 
         setTemporaryOffsets(newOffsets)
