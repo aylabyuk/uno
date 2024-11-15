@@ -16,7 +16,7 @@ const CanvasWrapper = ({ children }) => {
 
   return (
     <Canvas
-      frameloop="demand"
+      frameloop="always"
       shadows
       camera={{ position: [0, 43, 35], fov: 30 }}
     >
