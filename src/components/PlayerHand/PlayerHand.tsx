@@ -1,26 +1,27 @@
-import React, { useEffect, useMemo, useState, useRef } from 'react'
-import { me } from 'playroomkit'
-import sortCards from '../../utils/sortCards'
-import useGameEngine from '../../providers/GameEngineProvider/useGameEngine'
+import React, { useEffect, useState, useRef } from 'react'
+import { useFrame, useThree } from '@react-three/fiber'
+import { Card } from 'uno-engine'
+
 import usePlayerActions from '../../providers/GameEngineProvider/usePlayerActions'
 import Placeholder from '../Card/Placeholder'
 import useGradualReveal from '../../hooks/useGradualReveal'
-import { useFrame, useThree } from '@react-three/fiber'
 
-const PlayerHand: React.FC = () => {
-  const { cardsOnPile, players, currentPlayer } = useGameEngine()
+interface PlayerHandProps {
+  isOpponent: boolean
+  sortedCards: Card[]
+  isCurrentPlayer: boolean
+  discardedCard: Card
+}
+
+const PlayerHand: React.FC<PlayerHandProps> = ({
+  isOpponent,
+  sortedCards,
+  isCurrentPlayer,
+  discardedCard,
+}) => {
+  const [isReady, setIsReady] = useState(isOpponent)
   const { play } = usePlayerActions()
 
-  const myName = me().getProfile().name
-  const myPlayer = players.find(player => player.name === myName)
-  const isCurrentPlayer = currentPlayer?.name === myName
-  const discardedCard = cardsOnPile[cardsOnPile.length - 1]
-  const [isReady, setIsReady] = useState(false)
-
-  const sortedCards = useMemo(
-    () => [...(myPlayer?.hand || [])].sort(sortCards),
-    [myPlayer],
-  )
   const prevHandRef = useRef(sortedCards)
 
   const visibleCount = useGradualReveal(sortedCards.length, 100)
@@ -75,7 +76,7 @@ const PlayerHand: React.FC = () => {
   // check if last card is done animating to correct position
   // if yes we set isReady to true
   useFrame(() => {
-    if (!sortedCards.length && !isReady) return
+    if ((!sortedCards.length && !isReady) || isOpponent) return
 
     const lastCard = get().scene.children.find(
       child => child.name === `card_${sortedCards[sortedCards.length - 1].id}`,
@@ -87,7 +88,7 @@ const PlayerHand: React.FC = () => {
   })
 
   return (
-    <group position={[0, 3, 11]} rotation={[0, 0, 0]}>
+    <>
       {sortedCards
         .slice(0, isReady ? sortedCards.length : visibleCount)
         .map((card, index) => {
@@ -100,7 +101,10 @@ const PlayerHand: React.FC = () => {
             (temporaryOffsets[index] || 0)
 
           const isMatched =
-            isReady && card.matches(discardedCard) && isCurrentPlayer
+            isReady &&
+            !isOpponent &&
+            card.matches(discardedCard) &&
+            isCurrentPlayer
 
           return (
             <Placeholder
@@ -118,12 +122,14 @@ const PlayerHand: React.FC = () => {
               ]}
               onClick={e => {
                 e.stopPropagation()
+                if (isOpponent) return
+
                 play(card)
               }}
             />
           )
         })}
-    </group>
+    </>
   )
 }
 

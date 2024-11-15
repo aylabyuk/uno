@@ -8,7 +8,7 @@ const Deck: React.FC = () => {
   const { cardsInDeck } = useGameEngine()
 
   return (
-    <group position={new Vector3(0, 0.25, 0)}>
+    <group position={new Vector3(-5, 0.4, -6)}>
       {cardsInDeck.map((card, index) => (
         <Placeholder
           key={card.id}
