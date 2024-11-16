@@ -1,14 +1,19 @@
 import { usePlayersList } from 'playroomkit'
+import { useMemo } from 'react'
 
 /**
- * Get list of players in the correct order
- * @returns {PlayerState[]} List of players from playroomkit
+ * Get a cached and sorted list of players in the correct order
+ * @returns {PlayerState[]} Cached and sorted list of players
  */
 const usePlayers = () => {
   const players = usePlayersList(true)
-  players.sort((a, b) => a.id.localeCompare(b.id)) // sort player so it is in consistent order
 
-  return players
+  // Memoize the sorted players list to prevent unnecessary computations
+  const sortedPlayers = useMemo(() => {
+    return [...players].sort((a, b) => a.id.localeCompare(b.id))
+  }, [players])
+
+  return sortedPlayers
 }
 
 export default usePlayers

@@ -1,10 +1,9 @@
-import { useIsHost } from 'playroomkit'
+import { useIsHost, usePlayersState } from 'playroomkit'
 import { MutableRefObject, useEffect } from 'react'
 
-import { PlayerActionType } from '../../types/types'
 import { getUnoCard } from '../../utils/CardSerializer/getUnoCards'
-import usePlayers from './usePlayers'
 import { UnoGame } from '../../types/UnoGame'
+import { PlayerActionType } from '../../types/types'
 
 const useHostListener = (
   gameRef: MutableRefObject<UnoGame | null>,
@@ -12,27 +11,19 @@ const useHostListener = (
 ) => {
   const isHost = useIsHost()
 
-  const players = usePlayers()
-  const currentPlayerName = gameRef.current?.currentPlayer?.name || ''
-  const currentPlayer = players.find(
-    player => player.getProfile().name === currentPlayerName,
+  const playersState = usePlayersState('action')
+  const currentPlayer = playersState.find(
+    player => player.state?.type !== 'idle',
   )
-  const action = currentPlayer?.getState('action') as PlayerActionType
 
   useEffect(() => {
-    if (
-      !isHost ||
-      !gameRef.current ||
-      !currentPlayer ||
-      !requestUpdate ||
-      !action
-    )
-      return
+    if (!isHost || !gameRef.current || !currentPlayer || !requestUpdate) return
+
+    const action = currentPlayer.state as PlayerActionType
 
     try {
       switch (action.type) {
         case 'draw':
-          console.log('host listener draw')
           gameRef.current.draw()
           break
         case 'play':
@@ -46,7 +37,7 @@ const useHostListener = (
           break
       }
 
-      currentPlayer.setState(
+      currentPlayer.player.setState(
         'action',
         {
           type: 'idle',
@@ -58,7 +49,7 @@ const useHostListener = (
     } catch (error) {
       console.error('HOST', error)
     }
-  }, [action, currentPlayer, gameRef, isHost, requestUpdate])
+  }, [currentPlayer, gameRef, isHost, requestUpdate])
 }
 
 export default useHostListener

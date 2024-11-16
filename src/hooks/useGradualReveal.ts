@@ -10,15 +10,20 @@ const useGradualReveal = (totalItems: number, intervalDuration = 100) => {
   const [visibleCount, setVisibleCount] = useState(0)
 
   useEffect(() => {
-    // Only run the interval if there are items left to reveal
     if (visibleCount < totalItems) {
       const interval = setInterval(() => {
-        setVisibleCount(prev => Math.min(prev + 1, totalItems))
+        setVisibleCount(prev => {
+          const nextCount = prev + 1
+          if (nextCount >= totalItems) {
+            clearInterval(interval) // Clear interval early if all items are revealed
+          }
+          return Math.min(nextCount, totalItems)
+        })
       }, intervalDuration)
 
-      return () => clearInterval(interval) // Clear interval on cleanup
+      return () => clearInterval(interval)
     }
-  }, [visibleCount, totalItems, intervalDuration])
+  }, [totalItems, intervalDuration, visibleCount]) // Only run effect when these values change
 
   return visibleCount
 }

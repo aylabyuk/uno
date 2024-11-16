@@ -40,9 +40,7 @@ const Card: React.FC<CardProps> = ({ cardData, ...props }) => {
   // Initialize position and rotation in Euler format
   const initialPosition = cardRef.current?.getWorldPosition(new THREE.Vector3())
   const initialRotation = new THREE.Euler()
-  cardRef.current
-    ?.getWorldQuaternion(new THREE.Quaternion())
-    .copy(initialRotation)
+  cardRef.current?.getWorldQuaternion(new THREE.Quaternion())
 
   const [{ position, rotation }, api] = useSpring(() => ({
     position: initialPosition?.toArray(),
@@ -81,6 +79,7 @@ const Card: React.FC<CardProps> = ({ cardData, ...props }) => {
       api.start({
         position: targetPosition,
         rotation: targetRotation,
+        // immediate: placeHolder.userData.location === 'deck',
       })
     }
   })

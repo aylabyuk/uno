@@ -88,8 +88,6 @@ const PlayerHand: React.FC<PlayerHandProps> = ({
       child => child.name === `card_${pileCard.id}`,
     )
 
-    console.log(pile?.userData)
-
     if (pile && pile.userData.isOnRest && pile.userData.location === 'pile') {
       setIsReady(true)
     }
@@ -118,6 +116,7 @@ const PlayerHand: React.FC<PlayerHandProps> = ({
             <Placeholder
               key={card.id}
               cardData={card}
+              location="player"
               position={[
                 x,
                 index / 100 + (isMatched ? 0.5 : 0),
