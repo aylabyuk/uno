@@ -1,6 +1,6 @@
 import { Decal, useTexture } from '@react-three/drei'
 import { PlayerState } from 'playroomkit'
-import React, { useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { degToRad } from 'three/src/math/MathUtils.js'
 import { PlayerPosition } from '../../types/types'
 import useGameEngine from '../../providers/GameEngineProvider/useGameEngine'
@@ -13,7 +13,7 @@ interface PlayerAvatarProps {
   position?: PlayerPosition
 }
 
-const waitingTurnDuration = 5
+const waitingTurnDuration = 0.5
 
 const PlayerAvatar: React.FC<PlayerAvatarProps> = ({ position, player }) => {
   const { currentPlayer, cardsOnPile } = useGameEngine()
@@ -71,10 +71,11 @@ const PlayerAvatar: React.FC<PlayerAvatarProps> = ({ position, player }) => {
     }
   })
 
-  const resetProgress = () => {
+  // reset each change to current player
+  useEffect(() => {
     setProgress(0)
-    progressRef.current = -90
-  }
+    progressRef.current = 0
+  }, [currentPlayer])
 
   return (
     <group position={[0, 0, 0]} rotation={[0, getPosition(), 0]}>
@@ -117,7 +118,7 @@ const PlayerAvatar: React.FC<PlayerAvatarProps> = ({ position, player }) => {
           </mesh>
         </>
       )}
-      <PLayerAutoPlay progress={progress} resetProgress={resetProgress} />
+      <PLayerAutoPlay triggerAutoPlay={progressRef.current >= 360} />
     </group>
   )
 }

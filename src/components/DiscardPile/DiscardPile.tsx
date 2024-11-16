@@ -45,6 +45,7 @@ const DiscardPile: React.FC = () => {
           positionsRef.current.set(card.id, randomPosition)
         }
         const position = positionsRef.current.get(card.id)!
+        const positionY = index * 0.008
 
         return (
           <PlaceholderCard
@@ -52,7 +53,7 @@ const DiscardPile: React.FC = () => {
             cardData={card}
             position={[
               position.x, // Apply random x
-              isLast ? 0.6 : index * 0.008, // y stays calculated
+              isLast ? positionY + 0.6 : index * 0.008, // y stays calculated
               isLast ? position.z - 0.3 : position.x, // Apply random z
             ]}
             rotation={[rotation.x, rotation.y, rotation.z]}
