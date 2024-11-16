@@ -23,10 +23,10 @@ const OpponentHand: React.FC<OpponentHandProps> = ({ playerPos, player }) => {
   let groupRotation = new Euler(0, 0, 0)
   let groupPosition = new Vector3(0, 0, 0)
 
-  if (playerPos === PlayerPosition.Left) {
+  if (playerPos === PlayerPosition.Right) {
     groupRotation = new Euler(Math.PI / 2, 0, -Math.PI / 2)
     groupPosition = new Vector3(12, 2, 0)
-    location = 'opponentLeft'
+    location = 'opponentRight'
   }
 
   if (playerPos === PlayerPosition.Middle) {
@@ -35,10 +35,10 @@ const OpponentHand: React.FC<OpponentHandProps> = ({ playerPos, player }) => {
     location = 'opponentMiddle'
   }
 
-  if (playerPos === PlayerPosition.Right) {
+  if (playerPos === PlayerPosition.Left) {
     groupRotation = new Euler(-Math.PI / 2, Math.PI, -Math.PI / 2)
     groupPosition = new Vector3(-12, 2, 0)
-    location = 'opponentRight'
+    location = 'opponentLeft'
   }
 
   const sortedCards = useMemo(

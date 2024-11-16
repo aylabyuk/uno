@@ -6,13 +6,14 @@ import { PlayerPosition } from '../../types/types'
 import useGameEngine from '../../providers/GameEngineProvider/useGameEngine'
 import { useFrame, useThree } from '@react-three/fiber'
 import { Color } from 'three'
+import PLayerAutoPlay from './PlayerAutoPlay'
 
 interface PlayerAvatarProps {
   player: PlayerState
   position?: PlayerPosition
 }
 
-const waitingTurnDuration = 10
+const waitingTurnDuration = 5
 
 const PlayerAvatar: React.FC<PlayerAvatarProps> = ({ position, player }) => {
   const { currentPlayer, cardsOnPile } = useGameEngine()
@@ -21,6 +22,7 @@ const PlayerAvatar: React.FC<PlayerAvatarProps> = ({ position, player }) => {
   const isCurrentPlayer = currentPlayer?.name === profile.name
 
   const progressRef = useRef(0)
+  const loadingRef = useRef(null)
   const [progress, setProgress] = useState(0)
   const colorRef = useRef(new Color('#576574')) // Start color
 
@@ -49,19 +51,30 @@ const PlayerAvatar: React.FC<PlayerAvatarProps> = ({ position, player }) => {
       pile && pile.userData.isOnRest && pile.userData.location === 'pile'
 
     if (isCurrentPlayer && isReady) {
-      progressRef.current += (360 / waitingTurnDuration) * delta
-      if (progressRef.current > 360) progressRef.current = 0
-      setProgress(progressRef.current)
+      if (progressRef.current < 360) {
+        progressRef.current += (360 / waitingTurnDuration) * delta
 
-      // Interpolate color based on progress
-      const t = progressRef.current / 360 // Normalize progress (0 to 1)
-      colorRef.current.lerpColors(
-        new Color('#44bd32'), // Start color
-        new Color('#eb2f06'), // End color
-        t, // Interpolation factor
-      )
+        if (progressRef.current > 360) {
+          progressRef.current = 360 // Clamp to 360
+        }
+
+        setProgress(progressRef.current)
+
+        // Interpolate color based on progress
+        const t = progressRef.current / 360 // Normalize progress (0 to 1)
+        colorRef.current.lerpColors(
+          new Color('#44bd32'), // Start color
+          new Color('#eb2f06'), // End color
+          t, // Interpolation factor
+        )
+      }
     }
   })
+
+  const resetProgress = () => {
+    setProgress(0)
+    progressRef.current = -90
+  }
 
   return (
     <group position={[0, 0, 0]} rotation={[0, getPosition(), 0]}>
@@ -88,7 +101,11 @@ const PlayerAvatar: React.FC<PlayerAvatarProps> = ({ position, player }) => {
             <meshBasicMaterial color="#c8d6e5" />
           </mesh>
 
-          <mesh position={[0, 0.3, 6]} rotation={[degToRad(270), 0, 0]}>
+          <mesh
+            ref={loadingRef}
+            position={[0, 0.3, 6]}
+            rotation={[degToRad(270), 0, 0]}
+          >
             <ringGeometry
               args={[1.2, 1.4, 30, 30, degToRad(90), degToRad(progress)]}
             />
@@ -100,6 +117,7 @@ const PlayerAvatar: React.FC<PlayerAvatarProps> = ({ position, player }) => {
           </mesh>
         </>
       )}
+      <PLayerAutoPlay progress={progress} resetProgress={resetProgress} />
     </group>
   )
 }
