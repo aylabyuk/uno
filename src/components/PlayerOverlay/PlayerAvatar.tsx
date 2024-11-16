@@ -13,7 +13,7 @@ interface PlayerAvatarProps {
   position?: PlayerPosition
 }
 
-const waitingTurnDuration = 0.5
+const waitingTurnDuration = 5
 
 const PlayerAvatar: React.FC<PlayerAvatarProps> = ({ position, player }) => {
   const { currentPlayer, cardsOnPile } = useGameEngine()
