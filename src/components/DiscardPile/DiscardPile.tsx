@@ -52,8 +52,8 @@ const DiscardPile: React.FC = () => {
             cardData={card}
             position={[
               position.x, // Apply random x
-              isLast ? 0.5 : index * 0.008, // y stays calculated
-              position.z, // Apply random z
+              isLast ? 0.6 : index * 0.008, // y stays calculated
+              isLast ? position.z - 0.3 : position.x, // Apply random z
             ]}
             rotation={[rotation.x, rotation.y, rotation.z]}
             location="pile"

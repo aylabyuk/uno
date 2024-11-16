@@ -37,7 +37,7 @@ const Placeholder: React.FC<PlaceholderProps> = ({
       dispose={null}
       userData={{ location }}
     >
-      <Box args={[1, 0.25, 2]}>
+      <Box args={[1.12, 0.012, 1.77]}>
         <meshStandardMaterial color="royalblue" opacity={0} transparent />
       </Box>
     </group>
