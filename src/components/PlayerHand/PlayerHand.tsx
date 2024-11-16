@@ -5,12 +5,15 @@ import { Card } from 'uno-engine'
 import usePlayerActions from '../../providers/GameEngineProvider/usePlayerActions'
 import Placeholder from '../Card/Placeholder'
 import useGradualReveal from '../../hooks/useGradualReveal'
+import useGameEngine from '../../providers/GameEngineProvider/useGameEngine'
+import { CardLocation } from '../../types/types'
 
 interface PlayerHandProps {
   isOpponent: boolean
   sortedCards: Card[]
   isCurrentPlayer: boolean
   discardedCard: Card
+  location: CardLocation
 }
 
 const PlayerHand: React.FC<PlayerHandProps> = ({
@@ -19,6 +22,7 @@ const PlayerHand: React.FC<PlayerHandProps> = ({
   isCurrentPlayer,
   discardedCard,
 }) => {
+  const { cardsOnPile } = useGameEngine()
   const [isReady, setIsReady] = useState(false)
   const { play } = usePlayerActions()
 
@@ -73,16 +77,20 @@ const PlayerHand: React.FC<PlayerHandProps> = ({
 
   const get = useThree(state => state.get)
 
-  // check if last card is done animating to correct position
+  // check if pile is done animating to correct position
   // if yes we set isReady to true
   useFrame(() => {
-    if ((!sortedCards.length && !isReady) || isOpponent) return
+    if (!cardsOnPile.length || isReady) return
 
-    const lastCard = get().scene.children.find(
-      child => child.name === `card_${sortedCards[sortedCards.length - 1].id}`,
+    const pileCard = cardsOnPile[cardsOnPile.length - 1]
+
+    const pile = get().scene.children.find(
+      child => child.name === `card_${pileCard.id}`,
     )
 
-    if (lastCard && lastCard?.position.x >= 9) {
+    console.log(pile?.userData)
+
+    if (pile && pile.userData.isOnRest && pile.userData.location === 'pile') {
       setIsReady(true)
     }
   })

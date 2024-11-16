@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import React, { useRef } from 'react'
+import React, { useRef, useState } from 'react'
 import { useGLTF, useTexture } from '@react-three/drei'
 import { GLTF } from 'three-stdlib'
 import { animated, useSpring } from '@react-spring/three'
@@ -27,6 +27,8 @@ interface CardProps extends React.ComponentProps<'group'> {
 }
 
 const Card: React.FC<CardProps> = ({ cardData, ...props }) => {
+  const [isOnRest, setIsOnRest] = useState(false)
+  const [location, setLocation] = useState('')
   const { registry } = useCardRegistry()
   const cardRef = useRef<THREE.Group>(null)
 
@@ -45,6 +47,11 @@ const Card: React.FC<CardProps> = ({ cardData, ...props }) => {
   const [{ position, rotation }, api] = useSpring(() => ({
     position: initialPosition?.toArray(),
     rotation: [initialRotation.x, initialRotation.y, initialRotation.z],
+    onRest: props => {
+      if (props.finished) {
+        setIsOnRest(true)
+      }
+    },
   }))
 
   useFrame(() => {
@@ -69,6 +76,8 @@ const Card: React.FC<CardProps> = ({ cardData, ...props }) => {
         targetEulerRotation.z,
       ]
 
+      setLocation(placeHolder.userData.location)
+
       api.start({
         position: targetPosition,
         rotation: targetRotation,
@@ -80,6 +89,7 @@ const Card: React.FC<CardProps> = ({ cardData, ...props }) => {
     <animated.group
       ref={cardRef}
       name={`card_${cardData.id}`}
+      userData={{ ...cardData, location, isOnRest }}
       position={position}
       rotation={rotation}
       scale={registry[cardData.id] ? 2 : 0}

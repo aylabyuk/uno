@@ -64,3 +64,12 @@ export interface SerializedGame {
   _discardedCard: SerializedCard
   _currentPlayer?: SerializedPlayer
 }
+
+export type CardLocation =
+  | 'unknown'
+  | 'player'
+  | 'opponentLeft'
+  | 'opponentMiddle'
+  | 'opponentRight'
+  | 'deck'
+  | 'pile'

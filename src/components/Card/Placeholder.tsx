@@ -3,12 +3,18 @@ import React, { useEffect, useRef } from 'react'
 import { Card as CardData } from 'uno-engine'
 import { Group } from 'three'
 import useCardRegistry from '../../providers/CardRegistryProvider/useCardRegistry'
+import { CardLocation } from '../../types/types'
 
 interface PlaceholderProps extends React.ComponentProps<'group'> {
+  location: CardLocation
   cardData: CardData
 }
 
-const Placeholder: React.FC<PlaceholderProps> = ({ cardData, ...props }) => {
+const Placeholder: React.FC<PlaceholderProps> = ({
+  cardData,
+  location,
+  ...props
+}) => {
   const { addToRegistry, removeFromRegistry } = useCardRegistry()
 
   const ref = useRef<Group>(null)
@@ -24,7 +30,13 @@ const Placeholder: React.FC<PlaceholderProps> = ({ cardData, ...props }) => {
   }, [cardData.id, addToRegistry, removeFromRegistry])
 
   return (
-    <group ref={ref} {...props} scale={2} dispose={null}>
+    <group
+      ref={ref}
+      {...props}
+      scale={2}
+      dispose={null}
+      userData={{ location }}
+    >
       <Box args={[1, 0.25, 2]}>
         <meshStandardMaterial color="royalblue" opacity={0} transparent />
       </Box>

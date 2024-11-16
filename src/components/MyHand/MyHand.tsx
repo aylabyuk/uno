@@ -24,6 +24,7 @@ const MyHand: React.FC = () => {
         discardedCard={discardedCard}
         sortedCards={sortedCards}
         isOpponent={false}
+        location="player"
       />
     </group>
   )
