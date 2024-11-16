@@ -4,7 +4,7 @@ import React, { useRef, useState } from 'react'
 import { degToRad } from 'three/src/math/MathUtils.js'
 import { PlayerPosition } from '../../types/types'
 import useGameEngine from '../../providers/GameEngineProvider/useGameEngine'
-import { useFrame } from '@react-three/fiber'
+import { useFrame, useThree } from '@react-three/fiber'
 import { Color } from 'three'
 
 interface PlayerAvatarProps {
@@ -15,7 +15,7 @@ interface PlayerAvatarProps {
 const waitingTurnDuration = 10
 
 const PlayerAvatar: React.FC<PlayerAvatarProps> = ({ position, player }) => {
-  const { currentPlayer } = useGameEngine()
+  const { currentPlayer, cardsOnPile } = useGameEngine()
   const profile = player.getProfile()
   const texture = useTexture(profile.photo)
   const isCurrentPlayer = currentPlayer?.name === profile.name
@@ -37,8 +37,18 @@ const PlayerAvatar: React.FC<PlayerAvatarProps> = ({ position, player }) => {
     }
   }
 
+  const get = useThree(state => state.get)
+
   useFrame((_, delta) => {
-    if (isCurrentPlayer) {
+    const pileCard = cardsOnPile[cardsOnPile.length - 1]
+    const pile = get().scene.children.find(
+      child => child.name === `card_${pileCard?.id}`,
+    )
+
+    const isReady =
+      pile && pile.userData.isOnRest && pile.userData.location === 'pile'
+
+    if (isCurrentPlayer && isReady) {
       progressRef.current += (360 / waitingTurnDuration) * delta
       if (progressRef.current > 360) progressRef.current = 0
       setProgress(progressRef.current)
@@ -46,7 +56,7 @@ const PlayerAvatar: React.FC<PlayerAvatarProps> = ({ position, player }) => {
       // Interpolate color based on progress
       const t = progressRef.current / 360 // Normalize progress (0 to 1)
       colorRef.current.lerpColors(
-        new Color('#78e08f'), // Start color
+        new Color('#44bd32'), // Start color
         new Color('#eb2f06'), // End color
         t, // Interpolation factor
       )
