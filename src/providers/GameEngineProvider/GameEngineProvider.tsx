@@ -5,12 +5,15 @@ import { useRef } from 'react'
 import useHostListener from './useHostListener'
 import useGameHostState from './useGameHostState'
 import { UnoGame } from '../../types/UnoGame'
+import usePlayerActions from './usePlayerActions'
 
 interface GameProviderProps {
   children: React.ReactElement
 }
 
 const GameEngineProvider: React.FC<GameProviderProps> = ({ children }) => {
+  const playerActions = usePlayerActions()
+
   // !Important: gameRef is only available on HOST, do not use on client
   const gameRef = useRef<UnoGame | null>(null)
 
@@ -21,7 +24,7 @@ const GameEngineProvider: React.FC<GameProviderProps> = ({ children }) => {
   if (!gameState) return null
 
   return (
-    <GameEngineContext.Provider value={gameState}>
+    <GameEngineContext.Provider value={{ ...gameState, playerActions }}>
       {children}
     </GameEngineContext.Provider>
   )

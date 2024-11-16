@@ -1,13 +1,15 @@
 import React from 'react'
 import useGameEngine from '../../providers/GameEngineProvider/useGameEngine'
 import { me, useIsHost } from 'playroomkit'
-import usePlayerActions from '../../providers/GameEngineProvider/usePlayerActions'
 
 const PlayerView: React.FC = () => {
   const isHost = useIsHost()
-  const { draw, pass } = usePlayerActions()
   const myPlayer = me()
-  const { currentPlayer, startGame } = useGameEngine()
+  const {
+    currentPlayer,
+    startGame,
+    playerActions: { draw, pass },
+  } = useGameEngine()
 
   const { name, photo } = myPlayer.getProfile()
 

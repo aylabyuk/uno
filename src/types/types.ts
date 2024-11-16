@@ -34,6 +34,7 @@ export type GameEngineContextType = {
   cardsOnPile: Card[]
   playingDirection: GameDirection
   players: UnoPlayer[]
+  playerActions: PlayerActions
   startGame: () => void
 }
 

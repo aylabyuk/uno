@@ -8,6 +8,17 @@ const GameEngineContext = createContext<GameEngineContextType>({
   cardsOnPile: [],
   playingDirection: GameDirection.CLOCKWISE,
   players: [],
+  playerActions: {
+    draw: function (): void {
+      throw new Error('Function not implemented.')
+    },
+    play: function (): void {
+      throw new Error('Function not implemented.')
+    },
+    pass: function (): void {
+      throw new Error('Function not implemented.')
+    },
+  },
   startGame: function (): void {
     throw new Error('Function not implemented.')
   },

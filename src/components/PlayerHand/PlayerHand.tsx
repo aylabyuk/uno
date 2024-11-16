@@ -22,9 +22,11 @@ const PlayerHand: React.FC<PlayerHandProps> = ({
   isCurrentPlayer,
   discardedCard,
 }) => {
-  const { cardsOnPile } = useGameEngine()
+  const {
+    cardsOnPile,
+    playerActions: { play },
+  } = useGameEngine()
   const [isReady, setIsReady] = useState(false)
-  const { play } = usePlayerActions()
 
   const prevHandRef = useRef(sortedCards)
 
@@ -129,7 +131,7 @@ const PlayerHand: React.FC<PlayerHandProps> = ({
               ]}
               onClick={e => {
                 e.stopPropagation()
-                if (isOpponent) return
+                if (isOpponent || !isCurrentPlayer) return
 
                 play(card)
               }}
