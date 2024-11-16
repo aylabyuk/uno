@@ -39,10 +39,11 @@ const useGameHostState = (gameRef: MutableRefObject<UnoGame | null>) => {
     if (!isHost) return
 
     const fillPlayers = async () => {
+      if (players.length >= 4) return
       await addBot()
     }
 
-    // make sure we have 4 players
+    // make sure we have 4 players, add bots
     if (players.length < 4) {
       fillPlayers()
     }

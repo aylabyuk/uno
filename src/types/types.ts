@@ -51,6 +51,12 @@ export type PlayerActionType =
   | { type: 'play'; card: SerializedCard }
   | { type: 'idle' | 'pass' | 'draw' }
 
+export type PlayerActions = {
+  draw: () => void
+  play: (card: Card) => void
+  pass: () => void
+}
+
 export interface SerializedGame {
   _players: SerializedPlayer[]
   drawn: boolean
