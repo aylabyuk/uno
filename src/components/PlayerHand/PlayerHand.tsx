@@ -2,7 +2,6 @@ import React, { useEffect, useState, useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import { Card } from 'uno-engine'
 
-import usePlayerActions from '../../providers/GameEngineProvider/usePlayerActions'
 import Placeholder from '../Card/Placeholder'
 import useGradualReveal from '../../hooks/useGradualReveal'
 import useGameEngine from '../../providers/GameEngineProvider/useGameEngine'

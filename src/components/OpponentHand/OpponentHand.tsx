@@ -1,21 +1,23 @@
 import React, { useMemo } from 'react'
 import { Euler, Vector3 } from 'three'
 
-import { CardLocation, PlayerPosition, UnoPlayer } from '../../types/types'
+import { CardLocation, PlayerPosition } from '../../types/types'
 import sortCards from '../../utils/sortCards'
 import PlayerHand from '../PlayerHand/PlayerHand'
 import useGameEngine from '../../providers/GameEngineProvider/useGameEngine'
+import { PlayerState } from 'playroomkit'
 
 interface OpponentHandProps {
   playerPos: PlayerPosition
-  player?: UnoPlayer
+  player?: PlayerState
 }
 
 const OpponentHand: React.FC<OpponentHandProps> = ({ playerPos, player }) => {
-  const { cardsOnPile, currentPlayer } = useGameEngine()
+  const { cardsOnPile, currentPlayer, players } = useGameEngine()
 
+  const unoPlayer = players.find(p => p.name === player?.getProfile().name)
   const discardedCard = cardsOnPile[cardsOnPile.length - 1]
-  const isCurrentPlayer = player?.name === currentPlayer?.name
+  const isCurrentPlayer = player?.getProfile().name === currentPlayer?.name
   let location: CardLocation = 'unknown'
 
   let groupRotation = new Euler(0, 0, 0)
@@ -40,8 +42,8 @@ const OpponentHand: React.FC<OpponentHandProps> = ({ playerPos, player }) => {
   }
 
   const sortedCards = useMemo(
-    () => player?.hand.sort(sortCards).reverse() || [],
-    [player?.hand],
+    () => unoPlayer?.hand.sort(sortCards).reverse() || [],
+    [unoPlayer?.hand],
   )
 
   return (

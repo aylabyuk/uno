@@ -1,0 +1,97 @@
+import { Decal, useTexture } from '@react-three/drei'
+import { PlayerState } from 'playroomkit'
+import React, { useRef, useState } from 'react'
+import { degToRad } from 'three/src/math/MathUtils.js'
+import { PlayerPosition } from '../../types/types'
+import useGameEngine from '../../providers/GameEngineProvider/useGameEngine'
+import { useFrame } from '@react-three/fiber'
+import { Color } from 'three'
+
+interface PlayerAvatarProps {
+  player: PlayerState
+  position?: PlayerPosition
+}
+
+const waitingTurnDuration = 10
+
+const PlayerAvatar: React.FC<PlayerAvatarProps> = ({ position, player }) => {
+  const { currentPlayer } = useGameEngine()
+  const profile = player.getProfile()
+  const texture = useTexture(profile.photo)
+  const isCurrentPlayer = currentPlayer?.name === profile.name
+
+  const progressRef = useRef(0)
+  const [progress, setProgress] = useState(0)
+  const colorRef = useRef(new Color('#576574')) // Start color
+
+  const getPosition = () => {
+    switch (position) {
+      case PlayerPosition.Left:
+        return degToRad(270)
+      case PlayerPosition.Middle:
+        return degToRad(180)
+      case PlayerPosition.Right:
+        return degToRad(90)
+      default:
+        return degToRad(0)
+    }
+  }
+
+  useFrame((_, delta) => {
+    if (isCurrentPlayer) {
+      progressRef.current += (360 / waitingTurnDuration) * delta
+      if (progressRef.current > 360) progressRef.current = 0
+      setProgress(progressRef.current)
+
+      // Interpolate color based on progress
+      const t = progressRef.current / 360 // Normalize progress (0 to 1)
+      colorRef.current.lerpColors(
+        new Color('#78e08f'), // Start color
+        new Color('#eb2f06'), // End color
+        t, // Interpolation factor
+      )
+    }
+  })
+
+  return (
+    <group position={[0, 0, 0]} rotation={[0, getPosition(), 0]}>
+      <mesh position={[0, 0.3, 6]}>
+        <cylinderGeometry args={[1, 1, 0.02, 64]} />
+        <meshNormalMaterial />
+        <Decal
+          position={[0, 1, 0]}
+          rotation={[-Math.PI / 2, 0, 0]}
+          scale={[2, 2, 2]}
+        >
+          <meshBasicMaterial
+            map={texture}
+            polygonOffset
+            polygonOffsetFactor={-1}
+          />
+        </Decal>
+      </mesh>
+
+      {isCurrentPlayer && (
+        <>
+          <mesh position={[0, 0.3, 6]} rotation={[degToRad(270), 0, 0]}>
+            <ringGeometry args={[1.2, 1.4, 30, 30]} />
+            <meshBasicMaterial color="#c8d6e5" />
+          </mesh>
+
+          <mesh position={[0, 0.3, 6]} rotation={[degToRad(270), 0, 0]}>
+            <ringGeometry
+              args={[1.2, 1.4, 30, 30, degToRad(90), degToRad(progress)]}
+            />
+            <meshBasicMaterial
+              color={colorRef.current.getStyle()}
+              polygonOffset
+              polygonOffsetFactor={-1}
+            />
+          </mesh>
+        </>
+      )}
+    </group>
+  )
+}
+
+export default PlayerAvatar

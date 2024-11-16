@@ -3,6 +3,7 @@ import { Box, useGLTF } from '@react-three/drei'
 import { GLTF } from 'three-stdlib'
 import { memo } from 'react'
 import { RigidBody } from '@react-three/rapier'
+import PlayerOverlay from '../PlayerOverlay/PlayerOverlay'
 
 type GLTFResult = GLTF & {
   nodes: {
@@ -32,6 +33,8 @@ const Table = (props: JSX.IntrinsicElements['group']) => {
       <Box args={[20, 0.5, 20]} position={[0, 0.001, 0]}>
         <meshStandardMaterial color="royalblue" opacity={0} transparent />
       </Box>
+
+      <PlayerOverlay />
     </RigidBody>
   )
 }
