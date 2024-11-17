@@ -1,2 +1,2 @@
 export const NUM_OF_PLAYERS_REQUIRED = 4
-export const WAITING_TURN_DURATION = 500
+export const WAITING_TURN_DURATION = 1

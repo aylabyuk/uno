@@ -9,7 +9,7 @@ const PLayerAutoPlay: React.FC<PLayerAutoPlayProps> = ({ triggerAutoPlay }) => {
   const {
     currentPlayer,
     cardsOnPile,
-    playerActions: { draw, pass, play },
+    playerActions: { draw, pass, play, playWild },
   } = useGameEngine()
 
   const lastCardOnPile = cardsOnPile[cardsOnPile.length - 1]
@@ -18,15 +18,19 @@ const PLayerAutoPlay: React.FC<PLayerAutoPlayProps> = ({ triggerAutoPlay }) => {
     if (triggerAutoPlay) {
       console.log('auto play')
 
-      const matchedCards = currentPlayer?.hand.filter(
-        card => card.matches(lastCardOnPile) && !card.isWildCard(),
+      const matchedCards = currentPlayer?.hand.filter(card =>
+        card.matches(lastCardOnPile),
       )
-
-      console.log({ matchedCards, lastCardOnPile, hand: currentPlayer?.hand })
 
       setTimeout(() => {
         if (matchedCards?.length) {
-          play(matchedCards[0])
+          const cardToUse = matchedCards[0]
+
+          if (cardToUse.isWildCard()) {
+            playWild(cardToUse, Math.floor(Math.random() * 4))
+          } else {
+            play(cardToUse)
+          }
         } else {
           draw()
         }
