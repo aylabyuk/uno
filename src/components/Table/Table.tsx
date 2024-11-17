@@ -4,6 +4,7 @@ import { GLTF } from 'three-stdlib'
 import { memo } from 'react'
 import { RigidBody } from '@react-three/rapier'
 import PlayerOverlay from '../PlayerOverlay/PlayerOverlay'
+import PlayDirection from '../PlayDirection/GameDirection'
 
 type GLTFResult = GLTF & {
   nodes: {
@@ -35,6 +36,7 @@ const Table = (props: JSX.IntrinsicElements['group']) => {
       </Box>
 
       <PlayerOverlay />
+      <PlayDirection />
     </RigidBody>
   )
 }
