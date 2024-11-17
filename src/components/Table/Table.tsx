@@ -4,7 +4,7 @@ import { GLTF } from 'three-stdlib'
 import { memo } from 'react'
 import { RigidBody } from '@react-three/rapier'
 import PlayerOverlay from '../PlayerOverlay/PlayerOverlay'
-import PlayDirection from '../PlayDirection/GameDirection'
+import PlayDirection from '../PlayDirection/PlayDirection'
 
 type GLTFResult = GLTF & {
   nodes: {

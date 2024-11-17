@@ -46,7 +46,7 @@ const PlayDirection: React.FC = () => {
         position={[0, 0.3, 0]}
         rotation={[degToRad(270), 0, 0]}
       >
-        <ringGeometry args={[3.5, 4.5, 30, 30, degToRad(90), degToRad(45)]} />
+        <ringGeometry args={[3.5, 4.5, 30, 30, degToRad(90), degToRad(180)]} />
         <meshBasicMaterial color={ringColor} />
       </mesh>
     </mesh>
