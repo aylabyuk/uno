@@ -1,5 +1,5 @@
 import { Group } from 'three'
-import { Card } from 'uno-engine'
+import { Card, Color } from 'uno-engine'
 
 export enum PlayerPosition {
   Left = 0,
@@ -50,11 +50,13 @@ export type CardRegistryContextType = {
 
 export type PlayerActionType =
   | { type: 'play'; card: SerializedCard }
+  | { type: 'playWild'; card: SerializedCard; color: Color }
   | { type: 'idle' | 'pass' | 'draw' }
 
 export type PlayerActions = {
   draw: () => void
   play: (card: Card) => void
+  playWild: (card: Card, color: Color) => void
   pass: () => void
 }
 
@@ -80,3 +82,8 @@ export type CardLocation =
   | 'opponentRight'
   | 'deck'
   | 'pile'
+
+export interface ColorSet {
+  name: Color
+  value: string
+}

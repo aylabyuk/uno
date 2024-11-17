@@ -1,11 +1,13 @@
 import React, { useEffect, useState, useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
-import { Card } from 'uno-engine'
+import { Card, Color } from 'uno-engine'
 
 import Placeholder from '../Card/Placeholder'
 import useGradualReveal from '../../hooks/useGradualReveal'
 import useGameEngine from '../../providers/GameEngineProvider/useGameEngine'
 import { CardLocation } from '../../types/types'
+import ColorPicker from './ColorPicker'
+import { usePrevious } from 'react-use'
 
 interface PlayerHandProps {
   isOpponent: boolean
@@ -22,10 +24,13 @@ const PlayerHand: React.FC<PlayerHandProps> = ({
   discardedCard,
 }) => {
   const {
+    currentPlayer,
     cardsOnPile,
-    playerActions: { play },
+    playerActions: { play, playWild },
   } = useGameEngine()
+  const previousPlayer = usePrevious(currentPlayer)
   const [isReady, setIsReady] = useState(false)
+  const [activePicker, setActivePicker] = useState('')
 
   const prevHandRef = useRef(sortedCards)
 
@@ -33,6 +38,12 @@ const PlayerHand: React.FC<PlayerHandProps> = ({
 
   const [temporaryOffsets, setTemporaryOffsets] = useState<number[]>([])
   const [temporaryRotations, setTemporaryRotations] = useState<number[]>([])
+
+  useEffect(() => {
+    if (previousPlayer !== currentPlayer) {
+      setActivePicker('')
+    }
+  }, [currentPlayer, previousPlayer])
 
   useEffect(() => {
     if (sortedCards.length > prevHandRef.current.length) {
@@ -78,12 +89,12 @@ const PlayerHand: React.FC<PlayerHandProps> = ({
 
   const get = useThree(state => state.get)
 
+  const pileCard = cardsOnPile[cardsOnPile.length - 1]
+
   // check if pile is done animating to correct position
   // if yes we set isReady to true
   useFrame(() => {
     if (!cardsOnPile.length || isReady) return
-
-    const pileCard = cardsOnPile[cardsOnPile.length - 1]
 
     const pile = get().scene.children.find(
       child => child.name === `card_${pileCard.id}`,
@@ -94,51 +105,59 @@ const PlayerHand: React.FC<PlayerHandProps> = ({
     }
   })
 
-  return (
-    <>
-      {sortedCards
-        .slice(0, isReady ? sortedCards.length : visibleCount)
-        .map((card, index) => {
-          const baseSpacing = isReady ? 1.5 : 3
-          const totalWidth =
-            (isReady ? sortedCards.length - 1 : visibleCount - 1) * baseSpacing
-          const x =
-            index * baseSpacing -
-            totalWidth / 2 +
-            (temporaryOffsets[index] || 0)
+  return sortedCards
+    .slice(0, isReady ? sortedCards.length : visibleCount)
+    .map((card, index) => {
+      const baseSpacing = isReady ? 1.5 : 3
+      const totalWidth =
+        (isReady ? sortedCards.length - 1 : visibleCount - 1) * baseSpacing
+      const x =
+        index * baseSpacing - totalWidth / 2 + (temporaryOffsets[index] || 0)
 
-          const isMatched =
-            isReady &&
-            !isOpponent &&
-            card.matches(discardedCard) &&
-            isCurrentPlayer
+      const isMatched =
+        isReady && !isOpponent && card.matches(discardedCard) && isCurrentPlayer
 
-          return (
-            <Placeholder
-              key={card.id}
-              cardData={card}
-              location="player"
-              position={[
-                x,
-                index / 100 + (isMatched ? 0.5 : 0),
-                isMatched ? -0.52 : 0,
-              ]}
-              rotation={[
-                Math.PI / 4.1,
-                0,
-                temporaryRotations[index] || 0, // Apply z-axis rotation
-              ]}
-              onClick={e => {
-                e.stopPropagation()
-                if (isOpponent || !isCurrentPlayer) return
+      const position = [
+        x,
+        index / 100 + (isMatched ? 0.5 : 0),
+        isMatched ? -0.52 : 0,
+      ]
 
-                play(card)
+      return (
+        <group key={card.id}>
+          <Placeholder
+            cardData={card}
+            location="player"
+            position={position}
+            rotation={[
+              Math.PI / 4.1,
+              0,
+              temporaryRotations[index] || 0, // Apply z-axis rotation
+            ]}
+            onClick={e => {
+              e.stopPropagation()
+              if (isOpponent || !isCurrentPlayer || !card.matches(pileCard))
+                return
+
+              if (card.isWildCard()) {
+                setActivePicker(card.id)
+                return
+              }
+
+              play(card)
+            }}
+          />
+          {activePicker === card.id && card.isWildCard() && !isOpponent && (
+            <ColorPicker
+              position={position}
+              onSelect={(colorName: Color) => {
+                playWild(card, colorName)
               }}
             />
-          )
-        })}
-    </>
-  )
+          )}
+        </group>
+      )
+    })
 }
 
 export default PlayerHand

@@ -4,6 +4,7 @@ import { MutableRefObject, useEffect } from 'react'
 import { getUnoCard } from '../../utils/CardSerializer/getUnoCards'
 import { UnoGame } from '../../types/UnoGame'
 import { PlayerActionType } from '../../types/types'
+import { Card, Color } from 'uno-engine'
 
 const useHostListener = (
   gameRef: MutableRefObject<UnoGame | null>,
@@ -15,6 +16,16 @@ const useHostListener = (
   const currentPlayer = playersState.find(
     player => player.state?.type !== 'idle',
   )
+
+  const playWild = (card: Card, color: Color) => {
+    const player = gameRef.current?.currentPlayer
+    const newCard = player?.getCardByValue(card.value)
+
+    if (!newCard) return
+
+    newCard.color = color
+    gameRef.current?.play(newCard)
+  }
 
   useEffect(() => {
     if (!isHost || !gameRef.current || !currentPlayer || !requestUpdate) return
@@ -28,6 +39,9 @@ const useHostListener = (
           break
         case 'play':
           gameRef.current.play(getUnoCard(action.card))
+          break
+        case 'playWild':
+          playWild(getUnoCard(action.card), action.color)
           break
         case 'pass':
           gameRef.current.pass()

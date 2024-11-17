@@ -7,13 +7,13 @@ import useGameEngine from '../../providers/GameEngineProvider/useGameEngine'
 import { useFrame, useThree } from '@react-three/fiber'
 import { Color } from 'three'
 import PLayerAutoPlay from './PlayerAutoPlay'
+import { usePrevious } from 'react-use'
+import { WAITING_TURN_DURATION } from '../../constants/constants'
 
 interface PlayerAvatarProps {
   player: PlayerState
   position?: PlayerPosition
 }
-
-const waitingTurnDuration = 5
 
 const PlayerAvatar: React.FC<PlayerAvatarProps> = ({ position, player }) => {
   const { currentPlayer, cardsOnPile } = useGameEngine()
@@ -25,6 +25,8 @@ const PlayerAvatar: React.FC<PlayerAvatarProps> = ({ position, player }) => {
   const loadingRef = useRef(null)
   const [progress, setProgress] = useState(0)
   const colorRef = useRef(new Color('#576574')) // Start color
+
+  const previousPlayer = usePrevious(currentPlayer)
 
   const getPosition = () => {
     switch (position) {
@@ -52,7 +54,7 @@ const PlayerAvatar: React.FC<PlayerAvatarProps> = ({ position, player }) => {
 
     if (isCurrentPlayer && isReady) {
       if (progressRef.current < 360) {
-        progressRef.current += (360 / waitingTurnDuration) * delta
+        progressRef.current += (360 / WAITING_TURN_DURATION) * delta
 
         if (progressRef.current > 360) {
           progressRef.current = 360 // Clamp to 360
@@ -73,9 +75,11 @@ const PlayerAvatar: React.FC<PlayerAvatarProps> = ({ position, player }) => {
 
   // reset each change to current player
   useEffect(() => {
-    setProgress(0)
-    progressRef.current = 0
-  }, [currentPlayer])
+    if (currentPlayer !== previousPlayer) {
+      setProgress(0)
+      progressRef.current = 0
+    }
+  }, [currentPlayer, previousPlayer])
 
   return (
     <group position={[0, 0, 0]} rotation={[0, getPosition(), 0]}>

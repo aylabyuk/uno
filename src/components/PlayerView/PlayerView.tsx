@@ -19,7 +19,7 @@ const PlayerView: React.FC = () => {
           onClick={startGame}
           className="bg-blue-500 py-3 px-6 text-white rounded-full disabled:bg-gray-300 hover:bg-blue-700"
         >
-          Start New Game
+          Start Game
         </button>
       )}
     </section>

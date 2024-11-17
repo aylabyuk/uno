@@ -18,6 +18,9 @@ const GameEngineContext = createContext<GameEngineContextType>({
     pass: function (): void {
       throw new Error('Function not implemented.')
     },
+    playWild: function (): void {
+      throw new Error('Function not implemented.')
+    },
   },
   startGame: function (): void {
     throw new Error('Function not implemented.')

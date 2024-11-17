@@ -1,5 +1,5 @@
 import { me, usePlayerState } from 'playroomkit'
-import { Card } from 'uno-engine'
+import { Card, Color } from 'uno-engine'
 import { PlayerActions, PlayerActionType } from '../../types/types'
 import { serializedCard } from '../../utils/CardSerializer/serializeCards'
 
@@ -38,10 +38,22 @@ const usePlayerActions = (): PlayerActions => {
     )
   }
 
+  const playWild = (card: Card, color: Color) => {
+    setAction(
+      {
+        type: 'playWild',
+        card: serializedCard(card),
+        color,
+      },
+      false,
+    )
+  }
+
   return {
     draw,
     play,
     pass,
+    playWild,
   }
 }
 
