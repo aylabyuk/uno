@@ -4,11 +4,12 @@ import { degToRad } from 'three/src/math/MathUtils.js'
 import { useFrame } from '@react-three/fiber'
 import { GameDirection } from '../../types/types'
 import { COLOR_SET } from '../../constants/constants'
+import * as THREE from 'three'
 
 const PlayDirection: React.FC = () => {
   const { playingDirection, cardsOnPile } = useGameEngine()
   const [ringColor, setRingColor] = useState<string>('')
-  const ringRef = useRef()
+  const ringRef = useRef<THREE.Mesh>(null)
 
   useEffect(() => {
     const pile = cardsOnPile[cardsOnPile.length - 1]
