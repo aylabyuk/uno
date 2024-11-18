@@ -2,7 +2,7 @@ import { Color } from 'uno-engine'
 import { ColorSet } from '../types/types'
 
 export const NUM_OF_PLAYERS_REQUIRED = 4
-export const WAITING_TURN_DURATION = 5
+export const WAITING_TURN_DURATION = 1
 
 export const COLOR_SET: ColorSet[] = [
   { name: Color.RED, value: '#ED6981' },

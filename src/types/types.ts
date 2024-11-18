@@ -35,6 +35,7 @@ export type GameEngineContextType = {
   playingDirection: GameDirection
   players: UnoPlayer[]
   playerActions: PlayerActions
+  isCurrentPlayer: boolean
   startGame: () => void
 }
 

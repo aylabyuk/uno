@@ -27,7 +27,7 @@ const PLayerAutoPlay: React.FC<PLayerAutoPlayProps> = ({ triggerAutoPlay }) => {
           const cardToUse = matchedCards[0]
 
           if (cardToUse.isWildCard()) {
-            playWild(cardToUse, Math.floor(Math.random() * 4))
+            playWild(cardToUse, Math.floor(Math.random() * 4) + 1)
           } else {
             play(cardToUse)
           }

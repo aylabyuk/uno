@@ -1,11 +1,17 @@
 import React, { useEffect, useState } from 'react'
 import { Vector3 } from 'three'
+import _ from 'lodash'
 
 import useGameEngine from '../../providers/GameEngineProvider/useGameEngine'
 import Placeholder from '../Card/Placeholder'
+import JumpingArrow from './JumpingArrow'
 
 const Deck: React.FC = () => {
-  const { cardsInDeck } = useGameEngine()
+  const {
+    cardsInDeck,
+    isCurrentPlayer,
+    playerActions: { draw },
+  } = useGameEngine()
   const [, setLeavingCard] = useState<string | null>(null)
   const [displayedCards, setDisplayedCards] = useState(cardsInDeck)
 
@@ -29,8 +35,14 @@ const Deck: React.FC = () => {
     }
   }, [cardsInDeck, displayedCards])
 
+  const handleDraw = _.debounce(() => {
+    if (!isCurrentPlayer) return
+
+    draw()
+  }, 500)
+
   return (
-    <group position={new Vector3(-5, 0.4, -6)}>
+    <group position={new Vector3(-5, 0.4, -6)} onClick={handleDraw}>
       {displayedCards.map((card, index) => {
         return (
           <group key={card.id} position={[0, index * 0.008, 0]}>
@@ -42,6 +54,8 @@ const Deck: React.FC = () => {
           </group>
         )
       })}
+
+      <JumpingArrow />
     </group>
   )
 }

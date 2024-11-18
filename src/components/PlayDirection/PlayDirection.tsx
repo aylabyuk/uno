@@ -22,20 +22,15 @@ const PlayDirection: React.FC = () => {
   useEffect(() => {
     if (!ringRef.current) return
 
-    // Set initial rotation based on playingDirection, ensuring arrowhead points forward
     ringRef.current.rotation.z =
       playingDirection === GameDirection.CLOCKWISE ? 0 : Math.PI
   }, [playingDirection])
 
-  useFrame(() => {
+  useFrame((_, delta) => {
     if (!ringRef.current) return
 
-    // Adjust rotation speed and direction as needed
-    const rotationSpeed = 0.05 // Adjust as needed
     ringRef.current.rotation.z +=
-      playingDirection === GameDirection.CLOCKWISE
-        ? rotationSpeed
-        : -rotationSpeed
+      playingDirection === GameDirection.CLOCKWISE ? delta : -delta
   })
 
   if (!cardsOnPile.length || !ringColor) return null
