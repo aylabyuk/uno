@@ -9,7 +9,8 @@ import * as THREE from 'three'
 const PlayDirection: React.FC = () => {
   const { playingDirection, cardsOnPile } = useGameEngine()
   const [ringColor, setRingColor] = useState<string>('')
-  const ringRef = useRef<THREE.Mesh>(null)
+  const ringRef1 = useRef<THREE.Mesh>(null)
+  const ringRef2 = useRef<THREE.Mesh>(null)
 
   useEffect(() => {
     const pile = cardsOnPile[cardsOnPile.length - 1]
@@ -19,27 +20,46 @@ const PlayDirection: React.FC = () => {
     setRingColor(color)
   }, [cardsOnPile])
 
-  useEffect(() => {
-    if (!ringRef.current) return
-
-    ringRef.current.rotation.z =
-      playingDirection === GameDirection.CLOCKWISE ? 0 : Math.PI
-  }, [playingDirection])
-
   useFrame((_, delta) => {
-    if (!ringRef.current) return
+    if (!ringRef1.current || !ringRef2.current) return
 
-    ringRef.current.rotation.z +=
-      playingDirection === GameDirection.CLOCKWISE ? delta : -delta
+    const rotationSpeed = delta * 1 // Adjust speed if needed
+
+    ringRef1.current.rotation.z +=
+      playingDirection === GameDirection.CLOCKWISE
+        ? rotationSpeed
+        : -rotationSpeed
+
+    ringRef2.current.rotation.z +=
+      playingDirection === GameDirection.CLOCKWISE
+        ? rotationSpeed
+        : -rotationSpeed
   })
 
   if (!cardsOnPile.length || !ringColor) return null
 
   return (
-    <mesh ref={ringRef} position={[0, 0.3, 0]} rotation={[degToRad(270), 0, 0]}>
-      <ringGeometry args={[4, 4.2, 30, 30, 0, degToRad(140)]} />
-      <meshBasicMaterial color={ringColor} />
-    </mesh>
+    <>
+      {/* First Ring */}
+      <mesh
+        ref={ringRef1}
+        position={[0, 0.3, 0]}
+        rotation={[degToRad(270), 0, 0]}
+      >
+        <ringGeometry args={[4, 4.2, 30, 30, 0, degToRad(160)]} />
+        <meshBasicMaterial color={ringColor} />
+      </mesh>
+
+      {/* Second Ring (Opposite Side) */}
+      <mesh
+        ref={ringRef2}
+        position={[0, 0.3, 0]}
+        rotation={[degToRad(270), 0, Math.PI]} // Offset to face the opposite direction
+      >
+        <ringGeometry args={[4, 4.2, 30, 30, 0, degToRad(160)]} />
+        <meshBasicMaterial color={ringColor} />
+      </mesh>
+    </>
   )
 }
 
