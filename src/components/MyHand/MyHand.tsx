@@ -5,11 +5,10 @@ import { me } from 'playroomkit'
 import sortCards from '../../utils/sortCards'
 
 const MyHand: React.FC = () => {
-  const { cardsOnPile, players, currentPlayer } = useGameEngine()
+  const { cardsOnPile, players, isCurrentPlayer } = useGameEngine()
 
   const myName = me().getProfile().name
   const myPlayer = players.find(player => player.name === myName)
-  const isCurrentPlayer = currentPlayer?.name === myName
   const discardedCard = cardsOnPile[cardsOnPile.length - 1]
 
   const sortedCards = useMemo(

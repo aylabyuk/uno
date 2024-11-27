@@ -35,11 +35,15 @@ const Deck: React.FC = () => {
     }
   }, [cardsInDeck, displayedCards])
 
-  const handleDraw = _.debounce(() => {
-    if (!isCurrentPlayer) return
+  const handleDraw = _.debounce(
+    () => {
+      if (!isCurrentPlayer) return
 
-    draw()
-  }, 500)
+      draw()
+    },
+    1000,
+    { leading: true, trailing: false },
+  )
 
   return (
     <group position={new Vector3(-5, 0.4, -6)} onClick={handleDraw}>

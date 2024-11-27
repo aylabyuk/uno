@@ -36,15 +36,9 @@ const PlayDirection: React.FC = () => {
   if (!cardsOnPile.length || !ringColor) return null
 
   return (
-    <mesh>
-      <mesh
-        ref={ringRef}
-        position={[0, 0.3, 0]}
-        rotation={[degToRad(270), 0, 0]}
-      >
-        <ringGeometry args={[4, 4.2, 30, 30, 0, degToRad(200)]} />
-        <meshBasicMaterial color={ringColor} />
-      </mesh>
+    <mesh ref={ringRef} position={[0, 0.3, 0]} rotation={[degToRad(270), 0, 0]}>
+      <ringGeometry args={[4, 4.2, 30, 30, 0, degToRad(140)]} />
+      <meshBasicMaterial color={ringColor} />
     </mesh>
   )
 }
